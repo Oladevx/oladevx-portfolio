@@ -140,7 +140,7 @@ export default function ShopPage() {
             Custom Builds &amp; Ready Code.
           </h1>
           <p className="text-base sm:text-lg text-bone/70 leading-relaxed">
-            Book a custom web, mobile, game, or AI automation build with a kickoff deposit,
+            Book a custom web, mobile, game, or AI automation build with a 70% kickoff deposit,
             or license production apps and templates directly into your project.
           </p>
         </header>
@@ -243,7 +243,7 @@ export default function ShopPage() {
                       </div>
                       <div className="text-right">
                         <div className="text-[11px] font-mono uppercase tracking-wider text-signal">
-                          Kickoff Deposit
+                          70% Kickoff Deposit
                         </div>
                         <div className="font-display text-2xl font-extrabold text-bone">
                           ₦{item.price.toLocaleString()}
@@ -258,7 +258,7 @@ export default function ShopPage() {
                           setSelected({
                             id: item.id,
                             kind: "service",
-                            title: `${item.title} (Kickoff Deposit)`,
+                            title: `${item.title} (70% Kickoff Deposit)`,
                             price: item.price,
                             unit: item.unit,
                             fullRange: item.fullRange,
