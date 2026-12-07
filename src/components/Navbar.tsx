@@ -79,7 +79,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="block py-2 border-b border-white/[0.06]"
           >
-            03 / Tech Shop
+            03 / Services &amp; Store
           </Link>
           <a
             href={WHATSAPP_URL}

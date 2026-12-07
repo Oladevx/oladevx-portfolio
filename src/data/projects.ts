@@ -160,41 +160,244 @@ export const OTHER_SYSTEMS = [
   },
 ];
 
-export const SHOP_ITEMS = [
+export interface ServiceOffer {
+  id: string;
+  category:
+    | "Finance"
+    | "Education"
+    | "Games"
+    | "Software"
+    | "E-Commerce"
+    | "AI Automation";
+  tag: string;
+  timeline: string;
+  title: string;
+  proof: string;
+  desc: string;
+  deliverables: string[];
+  fullRange: string;
+  price: number;
+  unit: string;
+  cta: string;
+}
+
+export interface TemplateProduct {
+  id: string;
+  tag: string;
+  stack: string;
+  title: string;
+  desc: string;
+  includes: string[];
+  price: number;
+  unit: string;
+  cta: string;
+  previewUrl?: string;
+  previewLabel?: string;
+}
+
+export const SERVICE_CATEGORIES = [
+  "All",
+  "Finance",
+  "Education",
+  "Games",
+  "Software",
+  "E-Commerce",
+  "AI Automation",
+] as const;
+
+export const SHOP_SERVICES: ServiceOffer[] = [
   {
-    id: "saas-core",
-    tag: "STARTER CODE",
-    title: "Next.js & Supabase SaaS Starter",
-    price: 85000,
-    unit: "one-time license",
-    desc: "Clean starter codebase with user authentication, team roles, Supabase Row-Level Security, and dashboard layout ready for customization.",
-    cta: "Buy Starter",
+    id: "finance-platform",
+    category: "Finance",
+    tag: "FINANCE",
+    timeline: "3–5 weeks",
+    title: "Finance & Fintech Platform",
+    proof: "ScaleWealth & D-Wealth Architecture",
+    desc: "Wallet systems, savings/investment portals, client onboarding, and verified payment ledgers engineered for clean financial tracking.",
+    deliverables: [
+      "User accounts, KYC verification & role permissions",
+      "Paystack & bank transfer webhook reconciliation",
+      "Transaction ledger, statements & exportable audit logs",
+      "Executive admin dashboard for payouts & compliance",
+    ],
+    fullRange: "From ₦2,500,000",
+    price: 350000,
+    unit: "kickoff deposit",
+    cta: "Book Build Slot",
   },
   {
-    id: "arch-audit",
-    tag: "REVIEW",
-    title: "App & Codebase Audit",
+    id: "education-portal",
+    category: "Education",
+    tag: "EDUCATION",
+    timeline: "10–14 days",
+    title: "Education & School Operating Portal",
+    proof: "EduThoram OS Engine",
+    desc: "A full web and mobile school system for tuition billing, timetable management, grading, and instant parent updates under your own domain.",
+    deliverables: [
+      "Separate portals for Owners, Staff, Teachers & Parents",
+      "Paystack tuition collection with instant bank receipts",
+      "Automated CA report cards & QR result verification",
+      "Class timetable builder & WhatsApp/SMS parent alerts",
+    ],
+    fullRange: "From ₦1,200,000",
+    price: 250000,
+    unit: "kickoff deposit",
+    cta: "Book Build Slot",
+  },
+  {
+    id: "ecommerce-platform",
+    category: "E-Commerce",
+    tag: "E-COMMERCE",
+    timeline: "2–3 weeks",
+    title: "E-Commerce & Multi-Vendor Store",
+    proof: "Next.js · Supabase · Paystack Split",
+    desc: "Fast, custom online storefronts and multi-seller marketplaces without monthly Shopify fees or slow third-party templates.",
+    deliverables: [
+      "Custom storefront optimized for mobile checkout",
+      "Inventory, order tracking & automated customer receipts",
+      "Paystack subaccounts for instant multi-vendor splits",
+      "Seller/admin dashboard for dispatch & sales analytics",
+    ],
+    fullRange: "From ₦1,500,000",
+    price: 250000,
+    unit: "kickoff deposit",
+    cta: "Book Build Slot",
+  },
+  {
+    id: "custom-software",
+    category: "Software",
+    tag: "SOFTWARE",
+    timeline: "2–4 weeks",
+    title: "Custom SaaS & Business Software",
+    proof: "Vibe Coding Codex & HealthBase",
+    desc: "Bespoke web platforms and cross-platform iOS/Android mobile apps built from scratch around your exact business workflow.",
+    deliverables: [
+      "Next.js web app and/or Flutter mobile apps (iOS + Android)",
+      "PostgreSQL / Supabase schema with Row-Level Security",
+      "Subscriptions, billing webhooks & customer dashboards",
+      "100% client source-code & repository ownership",
+    ],
+    fullRange: "From ₦1,800,000",
+    price: 300000,
+    unit: "kickoff deposit",
+    cta: "Book Build Slot",
+  },
+  {
+    id: "mobile-web-game",
+    category: "Games",
+    tag: "GAMES",
+    timeline: "2–4 weeks",
+    title: "Mobile & Web Game Build",
+    proof: "Tap Escape Engine",
+    desc: "Responsive 2D arcade, trivia, and interactive games built to run smoothly at 60fps across browsers, Android, and iOS.",
+    deliverables: [
+      "Custom core game loop, physics & touch/desktop controls",
+      "Player profiles, leaderboards & score persistence",
+      "Optional rewarded ads, in-app purchases or prize drops",
+      "Packaged for Web, Google Play (.aab) & App Store",
+    ],
+    fullRange: "From ₦1,400,000",
+    price: 250000,
+    unit: "kickoff deposit",
+    cta: "Book Build Slot",
+  },
+  {
+    id: "ai-automation",
+    category: "AI Automation",
+    tag: "AI AUTOMATION",
+    timeline: "7–14 days",
+    title: "AI Agents & Business Automation",
+    proof: "WhatsApp API · Gemini & Claude",
+    desc: "Automated customer support, lead qualification, and internal workflows wired directly into your CRM, WhatsApp, and database.",
+    deliverables: [
+      "24/7 AI WhatsApp & web reception agent trained on your business",
+      "Automatic CRM lead capture, scoring & team routing",
+      "Custom API pipelines, invoice triggers & follow-up reminders",
+      "Human handoff alerts & monitoring dashboard",
+    ],
+    fullRange: "From ₦850,000",
+    price: 200000,
+    unit: "kickoff deposit",
+    cta: "Book Build Slot",
+  },
+];
+
+export const SHOP_TEMPLATES: TemplateProduct[] = [
+  {
+    id: "eduthoram-license",
+    tag: "SCHOOL ENGINE",
+    stack: "Next.js · Supabase · Paystack",
+    title: "EduThoram School Portal License",
+    desc: "Production school management codebase with multi-role portals, fee billing, timetables, and grading sheets ready to brand and host.",
+    includes: [
+      "Full Next.js frontend + Supabase SQL schema & RLS policies",
+      "Paystack tuition payment & automated receipt webhooks",
+      "Deployment guide for Firebase Hosting or Vercel",
+    ],
+    price: 350000,
+    unit: "institution license",
+    cta: "Buy License",
+    previewUrl: "https://eduthoramos.web.app",
+    previewLabel: "Preview Live App",
+  },
+  {
+    id: "marketplace-split-kit",
+    tag: "E-COMMERCE KIT",
+    stack: "Next.js · Supabase · Paystack Split",
+    title: "Multi-Vendor Store & Payout Kit",
+    desc: "Commercial marketplace source code supporting multiple sellers, product management, order tracking, and Paystack subaccount splits.",
+    includes: [
+      "Buyer storefront, cart & verified Paystack split checkout",
+      "Seller dashboard for inventory, payouts & order updates",
+      "Admin moderation panel & PostgreSQL security rules",
+    ],
+    price: 250000,
+    unit: "commercial license",
+    cta: "Buy License",
+  },
+  {
+    id: "ai-saas-boilerplate",
+    tag: "AI APP BASE",
+    stack: "Next.js · Gemini API · Paystack",
+    title: "AI Creative & Automation App Base",
+    desc: "Ready-to-ship Next.js App Router codebase for launching paid AI tools with streaming responses, usage quotas, and Paystack billing.",
+    includes: [
+      "Streaming LLM API routes + structured prompt pipelines",
+      "User authentication, credit/usage tracking & Paystack modal",
+      "Dark studio UI ready to customize for your niche",
+    ],
+    price: 200000,
+    unit: "commercial license",
+    cta: "Buy License",
+  },
+  {
+    id: "flutter-offline-base",
+    tag: "MOBILE BASE",
+    stack: "Flutter · Riverpod · Drift SQLite",
+    title: "Offline-First Flutter App Architecture",
+    desc: "Clean Android and iOS app foundation extracted from production builds, designed for fast local storage and reliable cloud sync.",
+    includes: [
+      "Feature-first Flutter folder structure with Riverpod state",
+      "Local Drift SQLite caching + Supabase/Firebase auth hooks",
+      "Push notifications & Play Store / App Store build setup",
+    ],
+    price: 180000,
+    unit: "commercial license",
+    cta: "Buy License",
+  },
+  {
+    id: "tap-escape-kit",
+    tag: "GAME SOURCE",
+    stack: "HTML5 · Mobile Web · Ad Hooks",
+    title: "Tap Escape Arcade Game Source",
+    desc: "Complete playable arcade game kit with responsive touch and desktop controls, level progression, sound hooks, and high-score storage.",
+    includes: [
+      "Full 60fps game loop & responsive canvas scaling",
+      "Clean asset folder for quick sprite/theme reskinning",
+      "Leaderboard state & mobile wrapper build notes",
+    ],
     price: 150000,
-    unit: "per review",
-    desc: "Thorough review of your existing web or mobile app covering database queries, security rules, speed bottlenecks, and a clear fix list.",
-    cta: "Book Audit",
-  },
-  {
-    id: "paystack-setup",
-    tag: "INTEGRATION",
-    title: "Paystack & Subaccount Setup",
-    price: 120000,
-    unit: "setup fee",
-    desc: "Complete Paystack checkout integration with webhook verification, automatic receipts, and split payouts for marketplaces or multi-vendor apps.",
-    cta: "Order Setup",
-  },
-  {
-    id: "cto-retainer",
-    tag: "RETAINER",
-    title: "Monthly Developer Retainer",
-    price: 450000,
-    unit: "monthly (10 hrs)",
-    desc: "Ongoing development support, new feature builds, code reviews, and technical guidance directly with Olamide each month.",
-    cta: "Subscribe",
+    unit: "commercial license",
+    cta: "Buy License",
   },
 ];
