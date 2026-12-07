@@ -1,16 +1,20 @@
-# OS files
+# Dependencies
+node_modules/
+
+# Next.js build & static export
+.next/
+out/
+
+# Firebase cache
+.firebase/
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+npm-debug.log*
+*.log
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# IDEs and editors
-.idea/
-.vscode/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Firebase
-.firebase/
