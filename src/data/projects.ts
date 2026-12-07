@@ -172,7 +172,6 @@ export interface ServiceOffer {
   tag: string;
   timeline: string;
   title: string;
-  proof: string;
   desc: string;
   deliverables: string[];
   fullRange: string;
@@ -212,7 +211,6 @@ export const SHOP_SERVICES: ServiceOffer[] = [
     tag: "FINANCE",
     timeline: "3–5 weeks",
     title: "Finance & Fintech Platform",
-    proof: "ScaleWealth & D-Wealth Architecture",
     desc: "Wallet systems, savings/investment portals, client onboarding, and verified payment ledgers engineered for clean financial tracking.",
     deliverables: [
       "User accounts, KYC verification & role permissions",
@@ -231,7 +229,6 @@ export const SHOP_SERVICES: ServiceOffer[] = [
     tag: "EDUCATION",
     timeline: "10–14 days",
     title: "Education & School Operating Portal",
-    proof: "EduThoram OS Engine",
     desc: "A full web and mobile school system for tuition billing, timetable management, grading, and instant parent updates under your own domain.",
     deliverables: [
       "Separate portals for Owners, Staff, Teachers & Parents",
@@ -250,7 +247,6 @@ export const SHOP_SERVICES: ServiceOffer[] = [
     tag: "E-COMMERCE",
     timeline: "2–3 weeks",
     title: "E-Commerce & Multi-Vendor Store",
-    proof: "Next.js · Supabase · Paystack Split",
     desc: "Fast, custom online storefronts and multi-seller marketplaces without monthly Shopify fees or slow third-party templates.",
     deliverables: [
       "Custom storefront optimized for mobile checkout",
@@ -269,7 +265,6 @@ export const SHOP_SERVICES: ServiceOffer[] = [
     tag: "SOFTWARE",
     timeline: "2–4 weeks",
     title: "Custom SaaS & Business Software",
-    proof: "Vibe Coding Codex & HealthBase",
     desc: "Bespoke web platforms and cross-platform iOS/Android mobile apps built from scratch around your exact business workflow.",
     deliverables: [
       "Next.js web app and/or Flutter mobile apps (iOS + Android)",
@@ -288,7 +283,6 @@ export const SHOP_SERVICES: ServiceOffer[] = [
     tag: "GAMES",
     timeline: "2–4 weeks",
     title: "Mobile & Web Game Build",
-    proof: "Tap Escape Engine",
     desc: "Responsive 2D arcade, trivia, and interactive games built to run smoothly at 60fps across browsers, Android, and iOS.",
     deliverables: [
       "Custom core game loop, physics & touch/desktop controls",
@@ -307,7 +301,6 @@ export const SHOP_SERVICES: ServiceOffer[] = [
     tag: "AI AUTOMATION",
     timeline: "7–14 days",
     title: "AI Agents & Business Automation",
-    proof: "WhatsApp API · Gemini & Claude",
     desc: "Automated customer support, lead qualification, and internal workflows wired directly into your CRM, WhatsApp, and database.",
     deliverables: [
       "24/7 AI WhatsApp & web reception agent trained on your business",

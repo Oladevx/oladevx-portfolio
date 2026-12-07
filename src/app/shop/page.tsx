@@ -210,14 +210,9 @@ export default function ShopPage() {
                       <span className="text-bone/50">DELIVERY · {item.timeline.toUpperCase()}</span>
                     </div>
 
-                    <div className="space-y-2">
-                      <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-bone">
-                        {item.title}
-                      </h2>
-                      <div className="text-xs font-mono text-bone/50">
-                        Proven on: <span className="text-bone/80">{item.proof}</span>
-                      </div>
-                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-bone">
+                      {item.title}
+                    </h2>
 
                     <p className="text-sm text-bone/70 leading-relaxed">{item.desc}</p>
 
