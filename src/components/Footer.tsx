@@ -64,24 +64,8 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/shop" className="hover:text-bone transition-colors">
-              Tech Shop
+              Services &amp; Store
             </Link>
-            <a
-              href="https://github.com/pastrola1-cmd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-bone transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://linkedin.com/in/oladevvx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-bone transition-colors"
-            >
-              LinkedIn
-            </a>
             <a
               href="https://x.com/oladevvx"
               target="_blank"
