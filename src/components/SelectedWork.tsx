@@ -4,69 +4,12 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Terminal, Layers } from "lucide-react";
+import { ArrowUpRight, Layers } from "lucide-react";
 import { FLAGSHIP_PROJECTS, OTHER_SYSTEMS, FlagshipProject } from "@/data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function ProjectVisual({ project }: { project: FlagshipProject }) {
-  if (project.imageLayout === "ide-frame") {
-    return (
-      <div className="relative w-full aspect-[16/10] rounded-2xl border border-white/[0.1] bg-[#0B0C10] p-4 sm:p-6 flex flex-col justify-between overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 text-xs font-mono text-bone/60">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-            <span className="w-2.5 h-2.5 rounded-full bg-signal" />
-            <span className="ml-2 text-bone">vibecodingcodex.com</span>
-          </div>
-          <span className="text-signal">LIVE</span>
-        </div>
-
-        <div className="grid grid-cols-12 gap-4 my-auto py-4 items-center">
-          <div className="col-span-4 flex flex-col items-start gap-3">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-16 h-16 rounded-xl border border-white/15 object-cover"
-            />
-            <div className="space-y-1">
-              <div className="text-xs font-mono text-signal uppercase">
-                Browser Workspace
-              </div>
-              <div className="text-sm font-semibold text-bone">
-                Monaco + WebContainers
-              </div>
-              <p className="text-xs text-bone/60 leading-relaxed">
-                Runs Node projects directly in the browser with Dexie &amp; Firebase sync.
-              </p>
-            </div>
-          </div>
-
-          <div className="col-span-8 rounded-xl border border-white/[0.08] bg-[#050506] p-4 font-mono text-[11px] sm:text-xs text-bone/80 space-y-2 overflow-hidden">
-            <div className="flex items-center justify-between text-bone/45 border-b border-white/[0.06] pb-2">
-              <span className="flex items-center gap-1.5">
-                <Terminal className="w-3.5 h-3.5 text-signal" /> src/runtime/boot.ts
-              </span>
-              <span>TypeScript</span>
-            </div>
-            <pre className="leading-relaxed text-bone/75 overflow-x-auto">
-{`const container = await WebContainer.boot();
-await container.mount(missionFiles);
-const dev = await container.spawn("npm", ["run", "dev"]);
-dev.output.pipeTo(editorStream);`}
-            </pre>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 text-[11px] font-mono text-bone/50">
-          <span>NEXT.JS · MONACO · FIREBASE · FLUTTER</span>
-          <span className="text-bone">WEB + MOBILE</span>
-        </div>
-      </div>
-    );
-  }
-
   if (project.imageLayout === "mobile-pair" && project.secondaryImage) {
     return (
       <div className="relative w-full aspect-[16/10] rounded-2xl border border-white/[0.1] bg-[#0B0B0E] p-4 sm:p-6 flex items-center justify-between gap-4 overflow-hidden">
@@ -138,7 +81,7 @@ export default function SelectedWork() {
           <div className="text-xs font-mono uppercase tracking-widest text-signal mb-3">
             Selected Work
           </div>
-          <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.95]">
+          <h2 className="font-display text-[clamp(2rem,8.5vw,3.75rem)] sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] break-words">
             Recent Builds.
           </h2>
         </div>

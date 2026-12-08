@@ -23,13 +23,13 @@ export default function Navbar() {
 
         <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-wider text-bone/70">
           <Link href="/#work" className="hover:text-bone transition-colors">
-            Work (04)
+            Work
           </Link>
           <Link href="/#studio" className="hover:text-bone transition-colors">
-            Studio
+            Capabilities
           </Link>
           <Link href="/shop" className="hover:text-bone transition-colors">
-            Shop
+            Services &amp; Store
           </Link>
           <Link href="/#contact" className="hover:text-bone transition-colors">
             Contact
@@ -63,23 +63,30 @@ export default function Navbar() {
           <Link
             href="/#work"
             onClick={() => setOpen(false)}
-            className="block py-2 border-b border-white/[0.06]"
+            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
           >
-            01 / Work (04)
+            Work
           </Link>
           <Link
             href="/#studio"
             onClick={() => setOpen(false)}
-            className="block py-2 border-b border-white/[0.06]"
+            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
           >
-            02 / Studio &amp; Capabilities
+            Capabilities
           </Link>
           <Link
             href="/shop"
             onClick={() => setOpen(false)}
-            className="block py-2 border-b border-white/[0.06]"
+            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
           >
-            03 / Services &amp; Store
+            Services &amp; Store
+          </Link>
+          <Link
+            href="/#contact"
+            onClick={() => setOpen(false)}
+            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
+          >
+            Contact
           </Link>
           <a
             href={WHATSAPP_URL}

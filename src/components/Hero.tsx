@@ -46,7 +46,7 @@ export default function Hero() {
       {/* Main Headline */}
       <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 sm:px-8 my-auto py-8">
         <div className="max-w-5xl">
-          <h1 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.92] text-[clamp(2.35rem,6vw,5.4rem)] text-bone">
+          <h1 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.92] text-[clamp(1.85rem,8vw,5.4rem)] text-bone">
             <span className="hero-reveal block sm:whitespace-nowrap">Web Apps,</span>
             <span className="hero-reveal block sm:whitespace-nowrap text-bone/90">Mobile Apps &amp;</span>
             <span className="hero-reveal block sm:whitespace-nowrap text-signal">Software.</span>

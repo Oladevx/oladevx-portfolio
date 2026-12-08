@@ -136,7 +136,7 @@ export default function ShopPage() {
           <div className="text-xs font-mono uppercase tracking-widest text-signal">
             Services &amp; Store
           </div>
-          <h1 className="font-display text-4xl sm:text-7xl font-extrabold uppercase tracking-[-0.04em] leading-[0.92]">
+          <h1 className="font-display text-[clamp(2rem,8.5vw,4.5rem)] sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.04em] leading-[0.92] break-words">
             Custom Builds &amp; Ready Code.
           </h1>
           <p className="text-base sm:text-lg text-bone/70 leading-relaxed">

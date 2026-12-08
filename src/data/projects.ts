@@ -12,7 +12,7 @@ export interface FlagshipProject {
   deliverables: string[];
   image: string;
   secondaryImage?: string;
-  imageLayout: "landscape" | "mobile-pair" | "ide-frame";
+  imageLayout: "landscape" | "mobile-pair";
   liveUrl?: string;
   liveLabel?: string;
 }
@@ -44,8 +44,8 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "Step-by-step guided project missions",
       "Flutter companion mobile app",
     ],
-    image: "/work/vcc-logo.png",
-    imageLayout: "ide-frame",
+    image: "/work/vcc-home.png",
+    imageLayout: "landscape",
     liveUrl: "https://vibecodingcodex.com",
     liveLabel: "vibecodingcodex.com",
   },

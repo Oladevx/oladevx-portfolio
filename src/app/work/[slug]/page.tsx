@@ -43,7 +43,7 @@ export default function CaseStudyPage({
           <div className="text-xs font-mono uppercase tracking-widest text-bone/50">
             {project.category} · {project.platforms}
           </div>
-          <h1 className="font-display text-4xl sm:text-7xl font-extrabold uppercase tracking-[-0.04em] leading-[0.92]">
+          <h1 className="font-display text-[clamp(2rem,8.5vw,4.5rem)] sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.04em] leading-[0.92] break-words">
             {project.title}
           </h1>
           <p className="max-w-3xl text-lg sm:text-xl text-bone/75 leading-relaxed">

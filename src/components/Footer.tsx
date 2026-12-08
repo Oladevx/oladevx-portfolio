@@ -34,7 +34,7 @@ export default function Footer() {
             <div className="text-xs font-mono uppercase tracking-widest text-signal">
               Get in Touch
             </div>
-            <h2 className="font-display text-5xl sm:text-7xl font-extrabold uppercase tracking-[-0.04em] leading-[0.9]">
+            <h2 className="font-display text-[clamp(2rem,8.5vw,4.5rem)] sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.04em] leading-[0.92] break-words">
               Let&apos;s Work<br />Together.
             </h2>
           </div>
