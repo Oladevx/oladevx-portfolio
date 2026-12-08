@@ -139,24 +139,49 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
 ];
 
-export const OTHER_SYSTEMS = [
+export interface OtherSystem {
+  name: string;
+  scope: string;
+  stack: string;
+  note: string;
+  url?: string;
+  urlLabel?: string;
+}
+
+export const OTHER_SYSTEMS: OtherSystem[] = [
+  {
+    name: "Thoram Group",
+    scope: "Corporate & Digital Platform",
+    stack: "Next.js · Firebase Functions · Flutter",
+    note: "Multi-division engineering, product catalog, and client intake platform running live.",
+    url: "https://thoramgroup.com",
+    urlLabel: "thoramgroup.com",
+  },
+  {
+    name: "D-Wealth CRM",
+    scope: "Admissions & Student CRM",
+    stack: "Next.js · Supabase · Stripe · Playwright",
+    note: "Student visa, document tracking, and university application platform live in production.",
+    url: "https://dgncrm.com",
+    urlLabel: "dgncrm.com",
+  },
+  {
+    name: "Vyza",
+    scope: "Cross-Platform Mobile App",
+    stack: "Flutter · Riverpod · GoRouter · Firebase",
+    note: "Mobile resource hub with real-time authentication, cloud storage sync, and structured navigation.",
+  },
   {
     name: "QYENOS",
     scope: "AgTech Web & Mobile",
     stack: "Flutter · Next.js · Cloud Run · Firebase",
-    note: "Platform connecting farmers, buyers, logistics providers, and agricultural stakeholders.",
+    note: "Marketplace connecting farmers, buyers, logistics providers, and agricultural stakeholders.",
   },
   {
     name: "HealthBase",
     scope: "Health Records App",
     stack: "Flutter · Riverpod · Drift SQLite · Supabase",
-    note: "Offline-capable mobile app for tracking personal health history and records.",
-  },
-  {
-    name: "D-Wealth CRM",
-    scope: "Admissions CRM",
-    stack: "Next.js · Supabase · Claude API · Capacitor",
-    note: "Student visa and university application tracker running live at dgncrm.com.",
+    note: "Offline-capable mobile app for tracking personal health history and encrypted local records.",
   },
 ];
 

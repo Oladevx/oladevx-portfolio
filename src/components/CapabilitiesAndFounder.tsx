@@ -1,49 +1,50 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Layers } from "lucide-react";
 
 const CAPABILITIES = [
   {
     num: "01",
     tag: "WEB, SAAS & 3D",
-    title: "Web Apps, SaaS & Interactive Platforms",
-    desc: "Customer portals, multi-tenant SaaS products, browser workspaces, and custom internal dashboards engineered to handle real business logic.",
+    title: "Web Apps, SaaS & Interactive Workspaces",
+    desc: "Multi-tenant SaaS products, browser IDEs, analytics portals, and 3D interfaces built for speed, strict role isolation, and real team workflows.",
     deliverables: [
       "Next.js 16, React 19, TypeScript & Tailwind CSS",
-      "Three.js / WebGL, GSAP & Interactive Canvas Interfaces",
-      "In-Browser Runtimes (Monaco Editor, WebContainers, PWAs)",
-      "Multi-Tenant Isolation, SSO Auth & Role Permissions",
+      "Three.js / WebGL, GSAP, Lenis & Recharts Dashboards",
+      "Browser Runtimes (Monaco Editor, WebContainers, Dexie)",
+      "Zustand State, Zod Validation & Multi-Tenant Auth",
     ],
   },
   {
     num: "02",
     tag: "MOBILE & DESKTOP",
-    title: "iOS, Android & Cross-Platform Apps",
-    desc: "High-framerate mobile and desktop apps built with offline-first local storage so users stay productive even on slow or unstable networks.",
+    title: "iOS, Android & Desktop Applications",
+    desc: "Cross-platform mobile and desktop applications running at 60fps with offline-first local databases and clean Play Store / App Store releases.",
     deliverables: [
-      "Flutter (iOS, Android, Web & Desktop) & React Native",
-      "Offline SQLite / Drift Caching & Conflict-Safe Sync",
-      "Push Notifications, Biometrics, Maps & Media Playback",
+      "Flutter (iOS, Android & Desktop) & React Native",
+      "Riverpod State, GoRouter & Offline Drift / SQFlite Sync",
+      "FCM Push Notifications, Biometrics & Background Audio",
       "Capacitor Builds, Play Store (.aab) & App Store (.ipa)",
     ],
   },
   {
     num: "03",
     tag: "AI & AGENTS",
-    title: "AI Systems, RAG & Business Automation",
-    desc: "Production AI agents, document intelligence, and WhatsApp/CRM pipelines wired straight into your live customer and database workflows.",
+    title: "AI Systems, MCP & Workflow Automation",
+    desc: "Production AI agents, tool-calling servers, and WhatsApp/CRM reception pipelines wired directly into your live business databases.",
     deliverables: [
-      "Claude, Gemini & OpenAI Tool-Calling & Streaming APIs",
-      "MCP Servers, Autonomous Workflows & RAG (pgvector)",
+      "Claude, Gemini & OpenAI Streaming & Structured Output",
+      "MCP Servers, Autonomous Pipelines & RAG (pgvector)",
       "WhatsApp Business Agents, Lead Scoring & Auto-Routing",
-      "Scheduled Jobs, Queue Workers & Human Handoff Alerts",
+      "Playwright Browser Automation & Scheduled Workers",
     ],
   },
   {
     num: "04",
     tag: "FINTECH & PAYMENTS",
-    title: "Wallets, Ledgers & Payment Infrastructure",
+    title: "Wallets, Ledgers & Banking Rails",
     desc: "Financial infrastructure engineered against duplicate credits, webhook race conditions, and manual reconciliation across marketplaces and portals.",
     deliverables: [
       "Paystack, Stripe, Flutterwave & Split Subaccounts",
@@ -55,45 +56,191 @@ const CAPABILITIES = [
   {
     num: "05",
     tag: "BACKEND & CLOUD",
-    title: "APIs, Databases & Cloud Architecture",
-    desc: "Clean backend services, real-time sockets, and containerized cloud deployments designed for security, reliability, and team handoff.",
+    title: "Scalable APIs, NestJS & Cloud Infra",
+    desc: "Modular REST APIs, real-time sockets, and containerized cloud backends built with strict automated testing and predictable deployments.",
     deliverables: [
-      "Node.js, NestJS, Python (FastAPI) & Serverless Functions",
+      "NestJS 11, Node 24, Express, Python (FastAPI) & Functions",
       "PostgreSQL, Supabase RLS, Firestore, Redis & Prisma",
       "Docker, GitHub Actions CI/CD, Cloud Run & Firebase",
-      "Real-Time WebSockets, Rate Limiting & Data Exports",
+      "Jest, Supertest, Playwright E2E & Rate Limiting",
     ],
   },
   {
     num: "06",
     tag: "GAMES & CUSTOM TOOLS",
     title: "Games, Extensions & Custom Utility Software",
-    desc: "Whatever custom product or tool your business needs — from 60fps browser and mobile games to Chrome extensions, scrapers, and internal CLIs.",
+    desc: "Whatever custom product or tool a client wants shipped — from 60fps mobile and browser games to Chrome extensions, bots, and internal CLIs.",
     deliverables: [
       "60fps 2D Canvas Games, Physics & Live Leaderboards",
-      "Chrome Extensions, Automation Bots & CLI Utilities",
-      "AdMob, In-App Purchases & Custom Event Analytics",
-      "Third-Party Integrations (Google Maps, Twilio, Resend)",
+      "Chrome Extensions, Scrapers & CLI Automation Tools",
+      "AdMob, In-App Purchases & Custom Telemetry Events",
+      "Maps, Twilio, Resend & Custom Webhook Integrations",
     ],
+  },
+];
+
+const ARCHITECTURES = [
+  {
+    id: "fintech",
+    label: "01 · Fintech & Wallets",
+    summary:
+      "Built for payment platforms, digital wallets, and multi-vendor marketplaces that cannot afford race conditions or leaked balances.",
+    pipeline: [
+      { step: "Client App", detail: "Next.js / Flutter UI + Zod validation" },
+      { step: "API & Auth", detail: "NestJS / Supabase + JWT & Role Guards" },
+      { step: "Double Ledger", detail: "PostgreSQL atomic lock + RLS audit trail" },
+      { step: "Settlement", detail: "Idempotent Paystack/Stripe webhook + PDF receipt" },
+    ],
+    guarantees: [
+      "Idempotency keys prevent double-crediting under retry storms",
+      "Row-Level Security (RLS) isolates every tenant & account ledger",
+      "Webhook HMAC signature checks before any balance mutation",
+    ],
+    stack: ["NestJS 11", "PostgreSQL", "Supabase RLS", "Paystack", "Stripe", "Zod"],
+  },
+  {
+    id: "ai",
+    label: "02 · AI Agents & MCP",
+    summary:
+      "Production AI workflows that take action on real business data instead of generic chat wrappers.",
+    pipeline: [
+      { step: "Intake Channel", detail: "WhatsApp Business, Web UI or Webhook" },
+      { step: "Context & RAG", detail: "pgvector retrieval + live CRM lookup" },
+      { step: "Agent Runtime", detail: "Claude / Gemini tool-calling & MCP servers" },
+      { step: "Execution", detail: "Quote, booking or CRM update + human alert" },
+    ],
+    guarantees: [
+      "Schema-validated JSON outputs with Zod before DB writes",
+      "Automatic fallback handoff to WhatsApp or Slack when confidence drops",
+      "Usage quotas, latency logging & Playwright verification flows",
+    ],
+    stack: ["Claude / Gemini", "MCP Servers", "pgvector", "FastAPI", "Playwright", "WhatsApp API"],
+  },
+  {
+    id: "mobile",
+    label: "03 · Offline-First Mobile",
+    summary:
+      "Native iOS and Android apps built to respond instantly offline and sync reliably when connectivity returns.",
+    pipeline: [
+      { step: "60fps UI", detail: "Flutter + Riverpod state & GoRouter" },
+      { step: "Local Store", detail: "Drift SQLite / SQFlite encrypted persistence" },
+      { step: "Sync Engine", detail: "Conflict-safe delta sync + FCM push hooks" },
+      { step: "Store Release", detail: "Signed Google Play .aab & App Store .ipa" },
+    ],
+    guarantees: [
+      "Zero loading blockers on slow 3G/offline mobile networks",
+      "Background audio, local cache invalidation & deep links",
+      "Single Dart codebase shipping iOS, Android & Desktop builds",
+    ],
+    stack: ["Flutter", "Riverpod", "GoRouter", "Drift SQLite", "SQFlite", "FCM Push"],
+  },
+  {
+    id: "web",
+    label: "04 · Web & Browser Runtimes",
+    summary:
+      "High-complexity browser software—from live in-browser coding sandboxes to 3D interactive studios.",
+    pipeline: [
+      { step: "Studio UI", detail: "Next.js 16 + React 19 + Three.js / GSAP" },
+      { step: "Local Runtime", detail: "WebContainers Node boot + Monaco Editor" },
+      { step: "Client Cache", detail: "Dexie IndexedDB + Zustand reactive state" },
+      { step: "Cloud Edge", detail: "GitHub Actions CI/CD -> Firebase / Cloud Run" },
+    ],
+    guarantees: [
+      "Instant multi-file code execution right inside the browser tab",
+      "Automated E2E verification with Playwright & Jest",
+      "Static export or containerized Docker Cloud Run scaling",
+    ],
+    stack: ["Next.js 16", "React 19", "Monaco Editor", "WebContainers", "Dexie", "Three.js"],
   },
 ];
 
 const TECH_STACK = [
   {
-    group: "Frontend & UI",
-    items: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Three.js / WebGL", "GSAP", "Monaco Editor"],
+    group: "Frontend, 3D & Workspaces",
+    items: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js / WebGL",
+      "GSAP",
+      "Lenis",
+      "Zustand",
+      "Recharts",
+      "Monaco Editor",
+      "WebContainers API",
+      "Dexie IndexedDB",
+    ],
   },
   {
-    group: "Mobile & Games",
-    items: ["Flutter", "Dart", "React Native", "Riverpod", "Drift SQLite", "Capacitor", "HTML5 Canvas"],
+    group: "Mobile, Desktop & Games",
+    items: [
+      "Flutter (iOS / Android / Desktop)",
+      "Dart",
+      "React Native",
+      "Riverpod",
+      "GoRouter",
+      "Drift SQLite",
+      "SQFlite",
+      "Capacitor",
+      "FCM Push Notifications",
+      "HTML5 Canvas / Audio",
+    ],
   },
   {
-    group: "Backend & Cloud",
-    items: ["Node.js", "NestJS", "Python / FastAPI", "PostgreSQL", "Supabase RLS", "Firebase", "Redis", "Docker", "Cloud Run"],
+    group: "Backend, Testing & Cloud",
+    items: [
+      "Node 24",
+      "NestJS 11",
+      "Express",
+      "Python / FastAPI",
+      "PostgreSQL",
+      "Supabase RLS",
+      "Firebase Functions",
+      "Redis",
+      "Prisma",
+      "Zod",
+      "Playwright E2E",
+      "Jest / Supertest",
+      "Docker",
+      "Cloud Run",
+    ],
   },
   {
-    group: "AI & Payments",
-    items: ["Claude / Gemini / OpenAI", "MCP Servers", "RAG / pgvector", "WhatsApp API", "Paystack", "Stripe", "GitHub Actions"],
+    group: "AI, Automation & Payments",
+    items: [
+      "Claude / Gemini / OpenAI",
+      "MCP Servers",
+      "RAG / pgvector",
+      "WhatsApp Business API",
+      "Paystack & Subaccounts",
+      "Stripe Connect",
+      "Google Auth Library",
+      "GitHub Actions CI/CD",
+    ],
+  },
+];
+
+const DELIVERY_STEPS = [
+  {
+    step: "01",
+    title: "Schema & Architecture",
+    desc: "Database tables, API contracts, security rules, and system flow locked before the first line of UI.",
+  },
+  {
+    step: "02",
+    title: "Weekly Live Staging",
+    desc: "Real preview URLs and installable test builds (.apk / TestFlight) every week — zero black-box delays.",
+  },
+  {
+    step: "03",
+    title: "Security, E2E & Store QA",
+    desc: "Webhook signature checks, PostgreSQL RLS verification, Playwright/Jest runs, and store submission handling.",
+  },
+  {
+    step: "04",
+    title: "Full Repo & IP Handover",
+    desc: "Clean Git history, environment documentation, and CI/CD pipelines transferred 100% under your ownership.",
   },
 ];
 
@@ -117,13 +264,17 @@ const PROOF_POINTS = [
 ];
 
 export default function CapabilitiesAndFounder() {
+  const [activeArchId, setActiveArchId] = useState(ARCHITECTURES[0].id);
+  const activeArch =
+    ARCHITECTURES.find((a) => a.id === activeArchId) || ARCHITECTURES[0];
+
   return (
     <section
       id="studio"
       className="bg-bone text-obsidian border-y border-black/10 py-20 sm:py-32 overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 space-y-20 sm:space-y-24">
-        {/* Capabilities */}
+        {/* Capabilities Header & 6 Pillars */}
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/15 pb-10 mb-12 sm:mb-14">
             <div className="min-w-0">
@@ -173,31 +324,166 @@ export default function CapabilitiesAndFounder() {
               </div>
             ))}
           </div>
+        </div>
 
-          {/* Full Technology Matrix */}
-          <div className="mt-12 rounded-2xl border border-black/10 bg-black/[0.025] p-6 sm:p-8 space-y-5">
-            <div className="text-xs font-mono uppercase tracking-widest text-black/55 font-semibold">
-              Core &amp; Modern Technologies
+        {/* Interactive System Architecture Explorer */}
+        <div className="rounded-3xl bg-obsidian text-bone border border-black/15 p-6 sm:p-10 space-y-8 shadow-2xl">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/[0.08] pb-6">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-signal">
+                <Layers className="w-3.5 h-3.5" />
+                <span>Interactive Architecture Blueprints</span>
+              </div>
+              <h3 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-bone">
+                How Systems Are Engineered Under The Hood.
+              </h3>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {TECH_STACK.map((row) => (
-                <div key={row.group} className="space-y-2.5">
-                  <div className="text-xs font-mono font-semibold text-signal uppercase tracking-wider">
-                    {row.group}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {row.items.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-black/15 bg-white/70 px-3 py-1 text-[11px] font-mono text-obsidian"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+
+            <div className="flex flex-wrap gap-2">
+              {ARCHITECTURES.map((arch) => (
+                <button
+                  key={arch.id}
+                  type="button"
+                  onClick={() => setActiveArchId(arch.id)}
+                  className={`rounded-full px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+                    activeArch.id === arch.id
+                      ? "bg-signal text-obsidian font-semibold"
+                      : "border border-white/15 bg-carbon text-bone/70 hover:border-white/35 hover:text-bone"
+                  }`}
+                >
+                  {arch.label}
+                </button>
               ))}
             </div>
+          </div>
+
+          <p className="text-sm sm:text-base text-bone/75 max-w-3xl leading-relaxed">
+            {activeArch.summary}
+          </p>
+
+          {/* 4-stage pipeline */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {activeArch.pipeline.map((node, idx) => (
+              <div
+                key={node.step}
+                className="relative rounded-xl border border-white/[0.1] bg-carbon p-5 space-y-2"
+              >
+                <div className="flex items-center justify-between text-[11px] font-mono text-signal">
+                  <span>STAGE 0{idx + 1}</span>
+                  {idx < activeArch.pipeline.length - 1 && (
+                    <ArrowRight className="w-3.5 h-3.5 text-bone/35 hidden lg:block" />
+                  )}
+                </div>
+                <div className="font-display text-lg font-bold text-bone">
+                  {node.step}
+                </div>
+                <div className="text-xs text-bone/65 leading-relaxed">
+                  {node.detail}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border-t border-white/[0.08] pt-6">
+            <div className="lg:col-span-7 space-y-2.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-bone/45">
+                Production Guarantees
+              </div>
+              <ul className="space-y-2">
+                {activeArch.guarantees.map((g) => (
+                  <li
+                    key={g}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-bone/80"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-signal shrink-0 mt-0.5" />
+                    <span>{g}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-5 space-y-2.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-bone/45">
+                Architecture Stack
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {activeArch.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-white/15 bg-obsidian px-3 py-1.5 text-xs font-mono text-bone/85"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Full Production Technology Directory */}
+        <div className="rounded-2xl border border-black/15 bg-black/[0.03] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4">
+            <div className="text-xs font-mono uppercase tracking-widest text-obsidian font-bold">
+              Full Production Technology Stack
+            </div>
+            <div className="text-xs font-mono text-black/55">
+              WEB · MOBILE · BACKEND · AI · PAYMENTS
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {TECH_STACK.map((row) => (
+              <div key={row.group} className="space-y-2.5">
+                <div className="text-xs font-mono font-bold text-signal uppercase tracking-wider">
+                  {row.group}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {row.items.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-black/15 bg-white/80 px-2.5 py-1 text-[11px] font-mono font-medium text-obsidian"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 4-Step Engineering Delivery Protocol */}
+        <div className="space-y-8 border-t border-black/15 pt-16 sm:pt-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div className="text-xs font-mono uppercase tracking-widest text-signal font-semibold mb-2">
+                Delivery Protocol
+              </div>
+              <h3 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight">
+                How Engagements Ship.
+              </h3>
+            </div>
+            <p className="text-sm text-black/70 max-w-md">
+              Structured weekly milestones with real preview environments and zero agency black-box handoffs.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {DELIVERY_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="border-t-2 border-obsidian pt-5 space-y-2.5"
+              >
+                <div className="font-mono text-xs font-bold text-signal">
+                  {item.step}
+                </div>
+                <div className="font-display text-lg font-bold text-obsidian">
+                  {item.title}
+                </div>
+                <p className="text-xs text-black/70 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 

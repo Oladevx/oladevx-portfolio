@@ -178,11 +178,16 @@ export default function SelectedWork() {
         })}
       </div>
 
-      {/* Other Builds */}
+      {/* Shipped Systems Directory */}
       <div className="mt-24 pt-12 border-t border-white/[0.1]">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-bone/50 mb-6">
-          <Layers className="w-3.5 h-3.5 text-signal" />
-          <span>Other Builds</span>
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-bone/50">
+            <Layers className="w-3.5 h-3.5 text-signal" />
+            <span>Shipped Systems Directory</span>
+          </div>
+          <span className="text-xs font-mono text-bone/40 hidden sm:inline">
+            LIVE PRODUCTION &amp; MOBILE RELEASES
+          </span>
         </div>
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {OTHER_SYSTEMS.map((sys) => (
@@ -190,13 +195,28 @@ export default function SelectedWork() {
               key={sys.name}
               className="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-sm"
             >
-              <div className="md:col-span-3 font-display font-bold text-lg text-bone">
-                {sys.name}
+              <div className="md:col-span-3 flex items-center gap-3">
+                <span className="font-display font-bold text-lg text-bone">
+                  {sys.name}
+                </span>
+                {sys.url && (
+                  <a
+                    href={sys.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-0.5 text-[11px] font-mono text-signal hover:border-signal hover:bg-signal hover:text-obsidian transition-colors"
+                  >
+                    <span>{sys.urlLabel || "Live"}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
               </div>
-              <div className="md:col-span-3 font-mono text-xs text-signal uppercase">
+              <div className="md:col-span-2 font-mono text-xs text-signal uppercase">
                 {sys.scope}
               </div>
-              <div className="md:col-span-3 text-xs text-bone/65">{sys.note}</div>
+              <div className="md:col-span-4 text-xs text-bone/65 leading-relaxed">
+                {sys.note}
+              </div>
               <div className="md:col-span-3 md:text-right font-mono text-xs text-bone/50">
                 {sys.stack}
               </div>
