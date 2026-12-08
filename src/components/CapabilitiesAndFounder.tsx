@@ -6,69 +6,113 @@ import { ArrowUpRight } from "lucide-react";
 const CAPABILITIES = [
   {
     num: "01",
-    tag: "WEB & SAAS SYSTEMS",
-    title: "Production Web Platforms & Collaborative Tools",
-    desc: "Multi-tenant portals, browser IDEs, and executive operations software architected for speed, strict role isolation, and zero-downtime releases.",
+    tag: "WEB, SAAS & 3D",
+    title: "Web Apps, SaaS & Interactive Platforms",
+    desc: "Customer portals, multi-tenant SaaS products, browser workspaces, and custom internal dashboards engineered to handle real business logic.",
     deliverables: [
-      "Next.js App Router, React 19 & TypeScript",
-      "PostgreSQL Schema Design & Row-Level Security (RLS)",
-      "Browser Runtimes (Monaco Editor & WebContainers)",
-      "Multi-Role Staff, Admin & Client Portals",
+      "Next.js 16, React 19, TypeScript & Tailwind CSS",
+      "Three.js / WebGL, GSAP & Interactive Canvas Interfaces",
+      "In-Browser Runtimes (Monaco Editor, WebContainers, PWAs)",
+      "Multi-Tenant Isolation, SSO Auth & Role Permissions",
     ],
   },
   {
     num: "02",
-    tag: "MOBILE ENGINEERING",
-    title: "Native iOS & Android Apps (Flutter)",
-    desc: "Cross-platform mobile apps running at 60fps with offline-first local storage so users keep working smoothly on unreliable mobile connections.",
+    tag: "MOBILE & DESKTOP",
+    title: "iOS, Android & Cross-Platform Apps",
+    desc: "High-framerate mobile and desktop apps built with offline-first local storage so users stay productive even on slow or unstable networks.",
     deliverables: [
-      "Flutter + Riverpod Feature Architecture",
-      "Offline Drift SQLite Storage & Background Sync",
-      "Push Notifications, Deep Links & Audio/Media",
-      "Signed Play Store (.aab) & App Store (.ipa) Publishing",
+      "Flutter (iOS, Android, Web & Desktop) & React Native",
+      "Offline SQLite / Drift Caching & Conflict-Safe Sync",
+      "Push Notifications, Biometrics, Maps & Media Playback",
+      "Capacitor Builds, Play Store (.aab) & App Store (.ipa)",
     ],
   },
   {
     num: "03",
-    tag: "FINTECH & PAYMENTS",
-    title: "Ledgers, Wallets & Automated Settlement",
-    desc: "Financial infrastructure engineered against duplicate credits, webhook race conditions, and manual reconciliation across marketplaces and client portals.",
+    tag: "AI & AGENTS",
+    title: "AI Systems, RAG & Business Automation",
+    desc: "Production AI agents, document intelligence, and WhatsApp/CRM pipelines wired straight into your live customer and database workflows.",
     deliverables: [
-      "Paystack & Stripe Checkout, Splits & Subaccounts",
-      "Dedicated Virtual Accounts (DVA) & Bank Payouts",
-      "Double-Entry Wallet Ledgers & Webhook Verification",
-      "Automated PDF Receipts, QR Verification & Exports",
+      "Claude, Gemini & OpenAI Tool-Calling & Streaming APIs",
+      "MCP Servers, Autonomous Workflows & RAG (pgvector)",
+      "WhatsApp Business Agents, Lead Scoring & Auto-Routing",
+      "Scheduled Jobs, Queue Workers & Human Handoff Alerts",
     ],
   },
   {
     num: "04",
-    tag: "AI & AUTOMATION",
-    title: "LLM Pipelines, WhatsApp Agents & Cloud APIs",
-    desc: "Production AI assistants and event-driven backend workflows wired directly into WhatsApp Business, CRMs, and live transaction databases.",
+    tag: "FINTECH & PAYMENTS",
+    title: "Wallets, Ledgers & Payment Infrastructure",
+    desc: "Financial infrastructure engineered against duplicate credits, webhook race conditions, and manual reconciliation across marketplaces and portals.",
     deliverables: [
-      "Gemini & Claude API Streaming & Structured Output",
-      "WhatsApp Business Agents & CRM Lead Routing",
-      "Firebase Cloud Functions, Cron & Webhook Pipelines",
-      "Human Handoff Alerts & Operational Telemetry",
+      "Paystack, Stripe, Flutterwave & Split Subaccounts",
+      "Dedicated Virtual Accounts (DVA) & Instant Transfers",
+      "Double-Entry Wallet Ledgers & Idempotent Webhooks",
+      "KYC / BVN Onboarding, PDF Receipts & Audit Exports",
     ],
+  },
+  {
+    num: "05",
+    tag: "BACKEND & CLOUD",
+    title: "APIs, Databases & Cloud Architecture",
+    desc: "Clean backend services, real-time sockets, and containerized cloud deployments designed for security, reliability, and team handoff.",
+    deliverables: [
+      "Node.js, NestJS, Python (FastAPI) & Serverless Functions",
+      "PostgreSQL, Supabase RLS, Firestore, Redis & Prisma",
+      "Docker, GitHub Actions CI/CD, Cloud Run & Firebase",
+      "Real-Time WebSockets, Rate Limiting & Data Exports",
+    ],
+  },
+  {
+    num: "06",
+    tag: "GAMES & CUSTOM TOOLS",
+    title: "Games, Extensions & Custom Utility Software",
+    desc: "Whatever custom product or tool your business needs — from 60fps browser and mobile games to Chrome extensions, scrapers, and internal CLIs.",
+    deliverables: [
+      "60fps 2D Canvas Games, Physics & Live Leaderboards",
+      "Chrome Extensions, Automation Bots & CLI Utilities",
+      "AdMob, In-App Purchases & Custom Event Analytics",
+      "Third-Party Integrations (Google Maps, Twilio, Resend)",
+    ],
+  },
+];
+
+const TECH_STACK = [
+  {
+    group: "Frontend & UI",
+    items: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Three.js / WebGL", "GSAP", "Monaco Editor"],
+  },
+  {
+    group: "Mobile & Games",
+    items: ["Flutter", "Dart", "React Native", "Riverpod", "Drift SQLite", "Capacitor", "HTML5 Canvas"],
+  },
+  {
+    group: "Backend & Cloud",
+    items: ["Node.js", "NestJS", "Python / FastAPI", "PostgreSQL", "Supabase RLS", "Firebase", "Redis", "Docker", "Cloud Run"],
+  },
+  {
+    group: "AI & Payments",
+    items: ["Claude / Gemini / OpenAI", "MCP Servers", "RAG / pgvector", "WhatsApp API", "Paystack", "Stripe", "GitHub Actions"],
   },
 ];
 
 const PROOF_POINTS = [
   {
     label: "Live Systems",
-    value: "4+ Deployed",
-    detail: "vibecodingcodex.com, eduthoramos.web.app, dgncrm.com, ScaleWealth",
+    value: "8+ Deployed",
+    detail:
+      "vibecodingcodex.com, thoramgroup.com, eduthoramos.web.app, dgncrm.com, Vyza, ScaleWealth & Nissie Ideal Shelters",
   },
   {
     label: "Build Targets",
-    value: "Web · iOS · Android",
-    detail: "Production Next.js apps plus signed .aab, .ipa & .apk releases",
+    value: "Web · iOS · Android · AI",
+    detail: "Custom SaaS, games, extensions, AI agents plus signed .aab, .ipa & .apk builds",
   },
   {
     label: "Client Handover",
     value: "100% Ownership",
-    detail: "Full Git repository, database schema, deployment pipeline & IP",
+    detail: "Full Git repository, database schema, deployment pipeline & source code",
   },
 ];
 
@@ -87,21 +131,21 @@ export default function CapabilitiesAndFounder() {
                 Engineering &amp; Capabilities
               </div>
               <h2 className="font-display text-[clamp(2rem,8vw,3.75rem)] sm:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] break-words">
-                Production Systems.
+                Built For Any Stack.
               </h2>
             </div>
             <p className="max-w-lg text-sm sm:text-base text-black/75 leading-relaxed">
-              From database architecture and payment ledgers to native mobile apps
-              and AI automation, every layer is designed and shipped in-house for
-              real production traffic.
+              Web platforms, mobile apps, AI agents, payment rails, games, or
+              internal business tools — architected cleanly from database schema
+              straight through to live launch.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {CAPABILITIES.map((cap) => (
               <div
                 key={cap.num}
-                className="flex flex-col justify-between rounded-2xl border border-black/10 bg-black/[0.025] p-6 sm:p-8 space-y-6"
+                className="flex flex-col justify-between rounded-2xl border border-black/10 bg-black/[0.025] p-6 sm:p-7 space-y-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4 font-mono text-xs">
@@ -110,7 +154,7 @@ export default function CapabilitiesAndFounder() {
                       {cap.tag}
                     </span>
                   </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-obsidian">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-obsidian">
                     {cap.title}
                   </h3>
                   <p className="text-sm text-black/75 leading-relaxed">
@@ -128,6 +172,32 @@ export default function CapabilitiesAndFounder() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          {/* Full Technology Matrix */}
+          <div className="mt-12 rounded-2xl border border-black/10 bg-black/[0.025] p-6 sm:p-8 space-y-5">
+            <div className="text-xs font-mono uppercase tracking-widest text-black/55 font-semibold">
+              Core &amp; Modern Technologies
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {TECH_STACK.map((row) => (
+                <div key={row.group} className="space-y-2.5">
+                  <div className="text-xs font-mono font-semibold text-signal uppercase tracking-wider">
+                    {row.group}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {row.items.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-black/15 bg-white/70 px-3 py-1 text-[11px] font-mono text-obsidian"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -151,14 +221,14 @@ export default function CapabilitiesAndFounder() {
               Olamide Stephen.
             </h3>
             <p className="text-base text-black/75 leading-relaxed max-w-2xl">
-              I work directly with founders, startups, and companies to turn complex
-              product specs into deployed web platforms, iOS and Android apps, and
-              automated financial systems. You work straight with the engineer writing
-              the architecture, shipping releases, and handing over clean repositories
-              with 100% source ownership.
+              I work directly with founders, startups, and enterprises to turn ambitious
+              ideas into custom software — whether that means a full SaaS platform, a
+              native iOS and Android app, an AI automation agent, a fintech ledger, or a
+              bespoke internal tool. Every layer from architecture and UI craft to store
+              launch is shipped cleanly with 100% source ownership.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-black/15 py-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 border-y border-black/15 py-5">
               {PROOF_POINTS.map((point) => (
                 <div key={point.label} className="space-y-1">
                   <div className="text-[11px] font-mono uppercase tracking-wider text-black/50">
@@ -167,7 +237,7 @@ export default function CapabilitiesAndFounder() {
                   <div className="font-display text-lg font-extrabold text-obsidian">
                     {point.value}
                   </div>
-                  <div className="text-xs text-black/65 leading-snug">
+                  <div className="text-xs text-black/65 leading-relaxed">
                     {point.detail}
                   </div>
                 </div>
