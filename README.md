@@ -4,7 +4,7 @@
 
 **Custom SaaS Platforms · Offline-First Mobile Apps · AI/MCP Systems · Double-Entry Fintech**
 
-[![Deploy to Firebase Hosting](https://github.com/pastrola1-cmd/Oladevx/actions/workflows/firebase-hosting.yml/badge.svg)](https://github.com/pastrola1-cmd/Oladevx/actions/workflows/firebase-hosting.yml)
+[![Deploy to Firebase Hosting](https://github.com/Oladevx/oladevx-portfolio/actions/workflows/firebase-hosting.yml/badge.svg)](https://github.com/Oladevx/oladevx-portfolio/actions/workflows/firebase-hosting.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-14-0A0A0A?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-0A0A0A?style=flat-square&logo=typescript)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-0A0A0A?style=flat-square&logo=threedotjs)
