@@ -19,7 +19,7 @@ export default function AboutSection() {
                   width={800}
                   height={1000}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top grayscale contrast-110"
+                  className="w-full h-full object-cover object-top grayscale contrast-[1.06] brightness-[1.03]"
                 />
               </div>
               <div className="pt-3 flex items-center justify-between text-xs font-mono text-ink-muted">

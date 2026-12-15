@@ -167,7 +167,7 @@ export default function Hero() {
                   alt="Olamide Emmanuel Stephen, Founder of Oladevx"
                   width={900}
                   height={1125}
-                  className="w-full h-full object-cover object-top grayscale contrast-[1.14] brightness-[0.98]"
+                  className="w-full h-full object-cover object-top grayscale contrast-[1.08] brightness-[1.04]"
                 />
                 <div
                   aria-hidden="true"

@@ -87,7 +87,7 @@ export default function AboutPage() {
                   alt="Olamide Emmanuel Stephen"
                   width={800}
                   height={1000}
-                  className="w-full h-full object-cover object-top grayscale contrast-110"
+                  className="w-full h-full object-cover object-top grayscale contrast-[1.06] brightness-[1.03]"
                 />
               </div>
             </div>
