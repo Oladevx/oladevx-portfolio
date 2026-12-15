@@ -32,7 +32,7 @@ const VENTURE_TRACKS = [
   {
     name: "HealthBase",
     domain: "Digital Health",
-    state: "Live",
+    state: "Release Ready",
     role: "Creator & Mobile Engineer",
     summary: "Offline-first personal medical records, vitals, and clinician PDFs.",
     slug: "healthbase",

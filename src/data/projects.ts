@@ -177,7 +177,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     category: "Digital Health Application",
     filterGroup: "Health",
     platforms: "Android · iOS · Web PWA",
-    status: "Live",
+    status: "Release Ready",
     year: "2026",
     summary:
       "A privacy-first personal medical record and longitudinal vitals application built for tracking personal baselines, health history, and clinician-ready summaries.",
@@ -210,8 +210,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       { label: "Vitals Engine", detail: "Baseline tracking & adherence logs" },
       { label: "Clinical Export", detail: "Vector PDF health summary reports" },
     ],
-    liveUrl: "https://healthbaseai.web.app",
-    liveLabel: "healthbaseai.web.app",
   },
 ];
 
