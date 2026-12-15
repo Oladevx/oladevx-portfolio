@@ -1,101 +1,145 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-
-const WHATSAPP_URL =
-  "https://wa.me/2349067914511?text=Hello%20Oladevvx,%20I'd%20like%20to%20discuss%20building%20a%20web%20or%20mobile%20product.";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const navItems = [
+    { href: "/", label: "Home", active: pathname === "/" },
+    { href: "/#ecosystem", label: "Products", active: pathname.startsWith("/work") },
+    { href: "/#services", label: "Services", active: false },
+    { href: "/about", label: "About", active: pathname === "/about" },
+    { href: "/#founder-os", label: "Founder OS", active: false },
+    { href: "/shop", label: "Store", active: pathname === "/shop" },
+    { href: "/#contact", label: "Contact", active: false },
+  ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.08] bg-obsidian/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:px-8">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ease-editorial border-b ${
+        scrolled
+          ? "bg-paper border-black/15"
+          : "bg-paper/95 border-[var(--line)]"
+      }`}
+    >
+      <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
+        {/* Wordmark */}
         <Link
           href="/"
-          className="font-display text-lg font-extrabold tracking-tight text-bone flex items-center gap-1.5"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className="inline-flex items-center gap-2.5 min-h-[44px] font-display text-lg sm:text-xl font-extrabold tracking-tight text-ink"
         >
-          <span>OLADEVVX</span>
-          <span className="text-signal text-xs font-mono align-top">®</span>
+          <span
+            aria-hidden="true"
+            className="inline-block w-3 h-3 bg-crimson shrink-0"
+          />
+          <span>OLADEVX</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-wider text-bone/70">
-          <Link href="/#work" className="hover:text-bone transition-colors">
-            Work
-          </Link>
-          <Link href="/#studio" className="hover:text-bone transition-colors">
-            Capabilities
-          </Link>
-          <Link href="/shop" className="hover:text-bone transition-colors">
-            Services &amp; Store
-          </Link>
-          <Link href="/#contact" className="hover:text-bone transition-colors">
-            Contact
-          </Link>
+        {/* Desktop Nav */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-7 text-xs font-mono uppercase tracking-[0.12em]"
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={item.active ? "page" : undefined}
+              className={`relative min-h-[44px] inline-flex items-center transition-colors duration-200 ${
+                item.active
+                  ? "text-crimson-text font-semibold"
+                  : "text-ink-muted hover:text-ink"
+              }`}
+            >
+              <span>{item.label}</span>
+              {item.active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2.5 left-0 right-0 h-[2px] bg-crimson"
+                />
+              )}
+            </Link>
+          ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-bone px-4 py-2 text-xs font-semibold text-obsidian hover:bg-signal hover:text-obsidian transition-colors"
+        {/* Desktop CTA */}
+        <div className="hidden lg:flex items-center gap-3">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 min-h-[44px] bg-ink px-5 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider text-paper hover:bg-crimson transition-colors duration-200 ease-editorial"
           >
-            <span>Start a Build</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
         </div>
 
+        {/* Mobile Toggle */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle Menu"
-          className="md:hidden p-2 text-bone"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-black/15 bg-stone text-ink hover:border-crimson transition-colors"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
+      {/* Mobile Drawer */}
       {open && (
-        <div className="md:hidden border-t border-white/[0.08] bg-obsidian px-5 py-6 space-y-4 font-mono text-sm">
-          <Link
-            href="/#work"
-            onClick={() => setOpen(false)}
-            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
-          >
-            Work
-          </Link>
-          <Link
-            href="/#studio"
-            onClick={() => setOpen(false)}
-            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
-          >
-            Capabilities
-          </Link>
-          <Link
-            href="/shop"
-            onClick={() => setOpen(false)}
-            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
-          >
-            Services &amp; Store
-          </Link>
-          <Link
-            href="/#contact"
-            onClick={() => setOpen(false)}
-            className="block py-2 border-b border-white/[0.06] text-bone hover:text-signal transition-colors"
-          >
-            Contact
-          </Link>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 w-full rounded-full bg-signal py-3 text-xs font-semibold uppercase tracking-wider text-obsidian"
-          >
-            Start a Build <ArrowUpRight className="w-4 h-4" />
-          </a>
+        <div className="lg:hidden border-t border-black/15 bg-paper px-5 py-6 space-y-1">
+          <nav aria-label="Mobile navigation" className="space-y-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={item.active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={`flex items-center justify-between min-h-[48px] border-b border-black/10 font-mono text-sm uppercase tracking-wider transition-colors ${
+                  item.active
+                    ? "text-crimson-text font-semibold"
+                    : "text-ink hover:text-crimson-text"
+                }`}
+              >
+                <span>{item.label}</span>
+                <ArrowUpRight className="w-4 h-4 opacity-50" aria-hidden="true" />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="pt-5">
+            <Link
+              href="/#contact"
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center justify-center gap-2 w-full min-h-[48px] bg-crimson px-6 py-3 text-xs font-mono font-semibold uppercase tracking-wider text-white hover:bg-ink transition-colors"
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       )}
     </header>

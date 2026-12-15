@@ -1,16 +1,18 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import SelectedWork from "@/components/SelectedWork";
-import CapabilitiesAndFounder from "@/components/CapabilitiesAndFounder";
+import CapabilitiesStrip from "@/components/CapabilitiesStrip";
+import DigitalEcosystem from "@/components/DigitalEcosystem";
+import PortfolioExperience from "@/components/PortfolioExperience";
 import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-obsidian text-bone">
+    <main id="main-content" className="min-h-screen bg-paper text-ink">
       <Navbar />
       <Hero />
-      <SelectedWork />
-      <CapabilitiesAndFounder />
+      <CapabilitiesStrip />
+      <DigitalEcosystem />
+      <PortfolioExperience />
       <Footer />
     </main>
   );

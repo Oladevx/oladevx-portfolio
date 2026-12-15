@@ -1,88 +1,93 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-obsidian text-bone pt-20 pb-12 overflow-hidden">
-      {/* Marquee Divider */}
-      <div className="border-y border-white/[0.08] py-4 mb-20 overflow-hidden">
-        <div className="animate-marquee font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-bone/25">
-          <span className="mx-8">WEB APPS</span>
-          <span className="mx-8 text-signal">·</span>
-          <span className="mx-8">MOBILE APPS</span>
-          <span className="mx-8 text-signal">·</span>
-          <span className="mx-8">CUSTOM SOFTWARE</span>
-          <span className="mx-8 text-signal">·</span>
-          <span className="mx-8">PAYSTACK INTEGRATIONS</span>
-          <span className="mx-8 text-signal">·</span>
-          <span className="mx-8">WEB APPS</span>
-          <span className="mx-8 text-signal">·</span>
-          <span className="mx-8">MOBILE APPS</span>
-          <span className="mx-8 text-signal">·</span>
-          <span className="mx-8">CUSTOM SOFTWARE</span>
-          <span className="mx-8 text-signal">·</span>
-          <span className="mx-8">PAYSTACK INTEGRATIONS</span>
-          <span className="mx-8 text-signal">·</span>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 space-y-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-8 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-widest text-signal">
-              Get in Touch
-            </div>
-            <h2 className="font-display text-[clamp(2rem,8.5vw,4.5rem)] sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.04em] leading-[0.92] break-words">
-              Let&apos;s Work<br />Together.
-            </h2>
-          </div>
-
-          <div className="lg:col-span-4 space-y-4">
-            <a
-              href="mailto:Techegnr@gmail.com"
-              className="flex items-center justify-between rounded-xl border border-white/[0.12] bg-carbon px-5 py-4 text-sm font-mono hover:border-signal transition-colors"
+    <footer className="bg-pitch text-paper pt-16 pb-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-[var(--line-dark)] pb-12">
+          {/* Identity & Statement */}
+          <div className="md:col-span-5 space-y-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-paper"
             >
-              <span>Techegnr@gmail.com</span>
-              <ArrowUpRight className="w-4 h-4 text-signal" />
-            </a>
-            <a
-              href="https://wa.me/2349067914511?text=Hello%20Oladevvx,%20I'm%20interested%20in%20working%20with%20you!"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-xl bg-signal px-5 py-4 text-sm font-mono font-semibold text-obsidian hover:bg-bone transition-colors"
-            >
-              <span>WhatsApp · +234 906 791 4511</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-6 border-t border-white/[0.08] pt-8 text-xs font-mono text-bone/50">
-          <span>© 2026 OLADEVVX — OLAMIDE STEPHEN</span>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <Link href="/shop" className="hover:text-bone transition-colors">
-              Services &amp; Store
+              <span className="inline-block w-3 h-3 bg-crimson" aria-hidden="true" />
+              <span>OLADEVX</span>
             </Link>
-            <a
-              href="https://x.com/oladevvx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-bone transition-colors"
-            >
-              X / Twitter
-            </a>
-            <a
-              href="https://wa.me/2349067914511"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-signal hover:text-bone transition-colors"
-            >
-              WhatsApp
-            </a>
+            <p className="text-sm text-pitch-muted leading-relaxed max-w-sm">
+              I don&apos;t just write code. I build digital products, solve practical
+              problems, and turn ideas into working technology solutions.
+            </p>
           </div>
+
+          {/* Navigation */}
+          <div className="md:col-span-4 space-y-3">
+            <div className="font-mono text-xs uppercase tracking-wider text-crimson font-semibold">
+              Navigation
+            </div>
+            <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-pitch-muted">
+              <Link href="/" className="hover:text-paper transition-colors">
+                Home
+              </Link>
+              <Link href="/#ecosystem" className="hover:text-paper transition-colors">
+                Products
+              </Link>
+              <Link href="/#services" className="hover:text-paper transition-colors">
+                Services
+              </Link>
+              <Link href="/about" className="hover:text-paper transition-colors">
+                About
+              </Link>
+              <Link href="/#founder-os" className="hover:text-paper transition-colors">
+                Founder OS
+              </Link>
+              <Link href="/shop" className="hover:text-paper transition-colors">
+                Store &amp; Licenses
+              </Link>
+              <Link href="/#contact" className="hover:text-paper transition-colors">
+                Contact
+              </Link>
+            </nav>
+          </div>
+
+          {/* Direct Contact */}
+          <div className="md:col-span-3 space-y-3">
+            <div className="font-mono text-xs uppercase tracking-wider text-crimson font-semibold">
+              Direct Channels
+            </div>
+            <div className="space-y-2 text-sm font-mono text-pitch-muted">
+              <a
+                href="mailto:Techegnr@gmail.com"
+                className="block hover:text-paper transition-colors"
+              >
+                Techegnr@gmail.com
+              </a>
+              <a
+                href="https://wa.me/2349067914511"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-paper transition-colors"
+              >
+                <span>WhatsApp (+234 906 791 4511)</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href="https://x.com/oladevvx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-paper transition-colors"
+              >
+                <span>X / @oladevvx</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-pitch-muted">
+          <span>© 2026 Oladevx — Olamide Emmanuel Stephen</span>
+          <span>https://oladevx.web.app</span>
         </div>
       </div>
     </footer>
