@@ -397,7 +397,7 @@ function drawTraffic(ctx: CanvasRenderingContext2D) {
   }
 }
 
-function drawMarker(ctx: CanvasRenderingContext2D, x: number, y: number, index: number, active: boolean, done: boolean, time: number) {
+function drawMarker(ctx: CanvasRenderingContext2D, x: number, y: number, index: number, active: boolean, done: boolean, time: number, labelMinY = -Infinity) {
   const pulse = 1 + Math.sin(time / 260) * .12;
   ctx.save();
   ctx.translate(x, y);
@@ -414,7 +414,8 @@ function drawMarker(ctx: CanvasRenderingContext2D, x: number, y: number, index: 
   ctx.fillStyle = '#101720';
   ctx.font = 'bold 20px Barlow Condensed, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(done ? '✓' : String(index + 1), 0, 1);
-  if (active) {
+  // Skip the floating name tag when the waypoint is tucked under the HUD.
+  if (active && y - 78 >= labelMinY) {
     ctx.font = 'bold 13px Space Mono, monospace';
     const name = POINTS[index].district;
     const width = ctx.measureText(name).width + 24;
@@ -654,7 +655,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
         ctx.strokeStyle = 'rgba(255,152,126,.55)'; ctx.lineWidth = 4; ctx.setLineDash([12,12]); ctx.lineDashOffset = -now/45;
         ctx.beginPath(); ctx.moveTo(c.x,c.y); ctx.lineTo(goal.x,goal.y); ctx.stroke(); ctx.setLineDash([]);
       }
-      POINTS.forEach((p,i) => drawMarker(ctx,p.x,p.y,i,i===activeRef.current,completedRef.current.includes(i),now));
+      POINTS.forEach((p,i) => drawMarker(ctx,p.x,p.y,i,i===activeRef.current,completedRef.current.includes(i),now, camY + (w < 640 ? 90 : 84)));
       drawCar(ctx,c);
 
       // Crash shockwaves, sparks and floating impact text.
@@ -742,38 +743,63 @@ export default function Game({ onClose }: { onClose: () => void }) {
     <canvas ref={canvasRef} className="absolute inset-0 h-full w-full touch-none" aria-label="Top-down driving map of Oladevx City" />
     <div className="scanline absolute inset-0" />
 
-    <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/70 to-transparent" />
-    <div className="game-hud absolute left-4 top-4 z-10 sm:left-7 sm:top-6">
-      <p className="text-[11px] font-bold tracking-[.32em] text-[#ff9787]">OLADEVX CITY <span className="text-white/60">/ FREE ROAM</span></p>
-      <p className="mt-1 text-[10px] tracking-widest text-white/60">LOS PALMAS DISTRICT · {completed.length}/5 MISSIONS</p>
-      <div className="pointer-events-auto mt-3 flex flex-wrap items-center gap-2">
-        <button onClick={toggleSound} className={`border px-2.5 py-1 text-[9px] tracking-widest transition-colors ${soundOn ? 'border-[#74e7ba]/70 bg-[#123b36]/80 text-[#74e7ba]' : 'border-white/30 bg-black/45 text-white/75 hover:border-white/70'}`}>
-          AUDIO: {soundOn ? 'ON' : 'OFF'} {soundOn ? '◖))' : '×'}
-        </button>
-        <button onClick={toggleRadio} className={`flex items-center gap-2 border px-2.5 py-1 text-[9px] tracking-widest transition-colors ${soundOn && radioOn ? 'border-[#ff9787]/70 bg-black/60 text-[#ffae94]' : 'border-white/25 bg-black/35 text-white/55 hover:border-white/60'}`}>
-          {soundOn && radioOn && (
-            <span className="flex h-2.5 items-end gap-[2px]" aria-hidden="true">
-              <span className="radio-bar w-[2px] bg-[#ff9787]" />
-              <span className="radio-bar w-[2px] bg-[#ff9787]" style={{ animationDelay: '.2s' }} />
-              <span className="radio-bar w-[2px] bg-[#ff9787]" style={{ animationDelay: '.4s' }} />
-            </span>
-          )}
-          RADIO: {soundOn && radioOn ? 'SUNSET FM' : 'OFF'}
-        </button>
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/60 via-black/20 to-transparent sm:h-36" />
+    <div className="game-hud pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2 p-3 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] font-bold tracking-[.28em] text-[#ff9787]">OLADEVX CITY <span className="hidden text-white/55 sm:inline">/ FREE ROAM</span></p>
+          <p className="mt-1 hidden text-[10px] tracking-widest text-white/60 sm:block">LOS PALMAS DISTRICT · {completed.length}/5 MISSIONS</p>
+        </div>
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5">
+          <button onClick={toggleSound} aria-label={soundOn ? 'Mute audio' : 'Turn audio on'} aria-pressed={soundOn} title={soundOn ? 'Audio on' : 'Audio off'}
+            className={`flex h-8 w-8 items-center justify-center gap-1.5 border text-[9px] tracking-widest backdrop-blur-md transition-colors sm:h-9 sm:w-auto sm:px-2 md:px-2.5 ${soundOn ? 'border-[#74e7ba]/70 bg-[#123b36]/80 text-[#74e7ba]' : 'border-white/30 bg-black/45 text-white/75 hover:border-white/70'}`}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" />
+              {soundOn ? <><path d="M15.5 9.2a4 4 0 0 1 0 5.6" /><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8" /></> : <><path d="M16 9.5l5 5" /><path d="M21 9.5l-5 5" /></>}
+            </svg>
+            <span className="hidden md:inline">AUDIO {soundOn ? 'ON' : 'OFF'}</span>
+          </button>
+          <button onClick={toggleRadio} aria-label={soundOn && radioOn ? 'Turn radio off' : 'Turn radio on'} aria-pressed={soundOn && radioOn} title={soundOn && radioOn ? 'Radio: Sunset FM' : 'Radio off'}
+            className={`flex h-8 w-8 items-center justify-center gap-1.5 border text-[9px] tracking-widest backdrop-blur-md transition-colors sm:h-9 sm:w-auto sm:px-2 md:px-2.5 ${soundOn && radioOn ? 'border-[#ff9787]/70 bg-black/60 text-[#ffae94]' : 'border-white/30 bg-black/45 text-white/65 hover:border-white/70'}`}>
+            {soundOn && radioOn ? (
+              <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
+                <span className="radio-bar w-[2px] bg-current" />
+                <span className="radio-bar w-[2px] bg-current" style={{ animationDelay: '.2s' }} />
+                <span className="radio-bar w-[2px] bg-current" style={{ animationDelay: '.4s' }} />
+              </span>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" />
+              </svg>
+            )}
+            <span className="hidden md:inline">{soundOn && radioOn ? 'SUNSET FM' : 'RADIO OFF'}</span>
+          </button>
+          <button onClick={onClose} aria-label="Exit game" title="Exit game (Esc)"
+            className="flex h-8 w-8 items-center justify-center gap-1.5 border border-white/40 bg-black/40 text-[9px] font-bold tracking-[.18em] backdrop-blur-md transition-colors hover:bg-white/20 sm:h-9 sm:w-auto sm:px-2.5 md:px-3">
+            <span className="hidden md:inline">EXIT GAME <span className="hidden lg:inline">[ESC]</span></span>
+            <span aria-hidden="true" className="text-base leading-none md:text-sm">×</span>
+          </button>
+        </div>
       </div>
+      {stage === 'drive' && (
+        <div className="flex max-w-full items-center gap-2 self-start border-l-2 border-[#fa9783] bg-black/60 py-1.5 pl-2 pr-3 backdrop-blur-sm sm:hidden">
+          <span className="bg-[#fa8e79] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-[#101720]">0{active+1}</span>
+          <span className="truncate font-display text-[17px] font-extrabold uppercase leading-none tracking-wide">{POINTS[active].district}</span>
+          <span className="shrink-0 pl-2 text-[9px] text-white/65">{distance}M</span>
+        </div>
+      )}
     </div>
-    <button onClick={onClose} className="game-hud absolute right-4 top-4 z-20 border border-white/40 bg-black/40 px-3 py-2 text-[10px] font-bold tracking-[.18em] backdrop-blur-md hover:bg-white/20 sm:right-7 sm:top-6">EXIT GAME <span className="hidden sm:inline">[ESC]</span> ×</button>
 
     {stage === 'drive' && <>
-      <div className="game-hud absolute right-4 top-[74px] z-10 max-w-[220px] border-l-2 border-[#fa9783] bg-black/55 px-3 py-2 text-right backdrop-blur-sm sm:right-7 sm:top-20 sm:max-w-xs sm:px-5 sm:py-3">
+      <div className="game-hud absolute right-6 top-[92px] z-10 hidden max-w-[240px] border-l-2 border-[#fa9783] bg-black/55 px-4 py-3 text-right backdrop-blur-sm sm:block">
         <p className="text-[9px] tracking-[.2em] text-[#ff9b85]">ACTIVE MISSION 0{active+1}</p>
-        <p className="mt-1 font-display text-xl font-extrabold uppercase leading-none sm:text-3xl">{POINTS[active].district}</p>
-        <p className="mt-1 font-mono text-[9px] text-white/70">{distance}M TO WAYPOINT</p>
+        <p className="mt-1 font-display text-2xl font-extrabold uppercase leading-none lg:text-3xl">{POINTS[active].district}</p>
+        <p className="mt-1.5 font-mono text-[9px] text-white/70">{distance}M TO WAYPOINT</p>
       </div>
       <MiniMap car={car.current} active={active} completed={completed} />
-      <div className="game-hud absolute bottom-7 right-5 hidden text-right sm:block">
-        <p className="font-display text-6xl font-black leading-none">{speed}<span className="ml-1 text-sm font-normal">KM/H</span></p>
-        <p className="text-[10px] tracking-widest text-white/55">WASD / ARROWS TO DRIVE · E TO INTERACT</p>
+      <div className="game-hud absolute bottom-6 right-6 hidden text-right sm:block">
+        <p className="font-display text-5xl font-black leading-[.85] lg:text-6xl">{speed}<span className="ml-1 align-baseline text-sm font-normal">KM/H</span></p>
+        <p className="mt-2 text-[9px] tracking-widest text-white/55">WASD / ARROWS TO DRIVE · E TO INTERACT</p>
       </div>
       {near && <button onClick={enterMission} className="absolute bottom-36 left-1/2 z-20 -translate-x-1/2 animate-pulse border border-white bg-[#e96865] px-5 py-3 font-mono text-[11px] font-bold tracking-wider shadow-xl sm:bottom-28">{`[ E ] ENTER ${POINTS[active].district}`}</button>}
       <div className="absolute bottom-5 left-4 right-4 z-10 flex items-end justify-between sm:hidden">
