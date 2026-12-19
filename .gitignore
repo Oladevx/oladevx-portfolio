@@ -1,9 +1,9 @@
 # Dependencies
 node_modules/
 
-# Next.js build & static export
-.next/
-out/
+# Build output
+dist/
+.vite/
 
 # Firebase cache
 .firebase/

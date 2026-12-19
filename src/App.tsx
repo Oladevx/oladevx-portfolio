@@ -1,0 +1,100 @@
+import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react';
+import { PRODUCTS, PROCESS_STEPS } from './data';
+
+const Game = lazy(() => import('./Game'));
+const NAV = [
+  { label: 'THE WORLD', href: '#world' },
+  { label: 'MISSIONS', href: '#missions' },
+  { label: 'THE CREATOR', href: '#creator' },
+  { label: 'CONTACT', href: '#contact' },
+];
+
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">{diagonal ? '↗' : '→'}</span>;
+}
+
+export default function App() {
+  const [playing, setPlaying] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [selected, setSelected] = useState(0);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [formError, setFormError] = useState('');
+
+  useEffect(() => {
+    document.body.style.overflow = playing ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [playing]);
+
+  const sendBrief = (event: FormEvent) => {
+    event.preventDefault();
+    if (!form.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) || form.message.trim().length < 10) {
+      setFormError('Enter your name, a valid email, and a message of at least 10 characters.');
+      return;
+    }
+    setFormError('');
+    const subject = encodeURIComponent(`Project inquiry from ${form.name}`);
+    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+    window.location.href = `mailto:hello@oladevx.com?subject=${subject}&body=${body}`;
+  };
+
+  return <main className="min-h-screen bg-[#0a1017] text-[#f8f0e7]">
+    <header className="absolute inset-x-0 top-0 z-40 border-b border-white/15 bg-[#081018]/30 backdrop-blur-[12px]">
+      <div className="mx-auto flex h-[78px] max-w-[1536px] items-center justify-between px-5 sm:px-10 lg:px-16">
+        <a href="#top" className="font-display text-[28px] font-black italic tracking-[-.035em] text-white sm:text-[32px]" onClick={() => setMenuOpen(false)}>OLADEVX<span className="text-[#fc8c78]">.</span><span className="ml-2 align-middle font-mono text-[9px] font-normal not-italic tracking-[.2em] text-white/45">CITY</span></a>
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+          {NAV.map(item => <a key={item.href} href={item.href} className="nav-link font-mono text-[10px] font-bold tracking-[.16em] text-white/75 hover:text-white">{item.label}</a>)}
+        </nav>
+        <div className="flex items-center gap-3">
+          <span className="hidden items-center gap-2 font-mono text-[9px] tracking-[.16em] text-white/65 md:flex"><span className="h-[6px] w-[6px] animate-pulse rounded-full bg-[#f38c7e]"/> ONLINE WORLD</span>
+          <button onClick={() => setPlaying(true)} className="hidden border border-white/60 px-5 py-2 font-display text-[15px] font-extrabold tracking-[.1em] transition-colors hover:bg-white hover:text-[#101820] sm:block">PLAY NOW ↗</button>
+          <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] border border-white/40 lg:hidden"><span className="h-[2px] w-5 bg-white"/><span className="h-[2px] w-5 bg-white"/></button>
+        </div>
+      </div>
+      {menuOpen && <nav className="glass border-t border-white/15 px-6 py-6 lg:hidden" aria-label="Mobile navigation">{NAV.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="block border-b border-white/10 py-3 font-display text-2xl font-extrabold tracking-wider">{item.label}</a>)}<button onClick={() => {setMenuOpen(false);setPlaying(true);}} className="mt-5 w-full bg-[#f9a188] py-3 font-display text-xl font-black text-[#111820]">PLAY THE GAME ↗</button></nav>}
+    </header>
+
+    <section id="top" className="grain relative flex min-h-[740px] flex-col justify-end overflow-hidden bg-[#182734] sm:min-h-[760px] lg:h-screen lg:min-h-[700px]">
+      <img src="/images/hero-city.jpg" alt="Black muscle car on a sunset boulevard in the fictional Oladevx City" className="absolute inset-0 h-full w-full object-cover object-[55%_center]" fetchPriority="high" />
+      <div className="hero-vignette absolute inset-0" />
+      <div className="relative z-10 mx-auto w-full max-w-[1536px] px-5 pb-16 pt-36 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
+        <div className="fade-up mb-5 flex items-center gap-3 font-mono text-[10px] font-bold tracking-[.22em] text-[#ffae94] sm:text-xs"><span className="h-[2px] w-8 bg-[#ffae94]"/> WELCOME TO OLADEVX CITY</div>
+        <h1 className="title-shadow fade-up font-display text-[clamp(5.8rem,15vw,16rem)] font-black italic uppercase leading-[.72] tracking-[-.055em] text-white" style={{animationDelay:'.1s'}}>OLADEVX<span className="text-[#fa9a81]">.</span></h1>
+        <div className="fade-up mt-6 max-w-[600px] border-l-[3px] border-[#ff997e] pl-5 sm:mt-10" style={{animationDelay:'.22s'}}>
+          <p className="font-display text-[clamp(1.8rem,3.6vw,3.75rem)] font-bold uppercase leading-[.94] tracking-[.025em]">IDEAS TO IMPACT.<br/><span className="gradient-text">POWERED BY TECH.</span></p>
+          <p className="font-body mt-4 max-w-[490px] text-[13px] leading-relaxed text-white/80 sm:text-[15px]">A playable world built around real products. Get behind the wheel and discover what Olamide Emmanuel Stephen builds, or explore at your own pace.</p>
+        </div>
+        <div className="fade-up mt-8 flex flex-wrap items-center gap-4" style={{animationDelay:'.32s'}}><button onClick={() => setPlaying(true)} className="game-button group flex items-center gap-4">START THE GAME <Arrow diagonal/></button><a href="#world" className="game-button-outline group flex items-center gap-4">EXPLORE THE WORLD <Arrow/></a></div>
+      </div>
+      <div className="absolute bottom-5 left-5 z-10 hidden items-center gap-3 font-mono text-[10px] tracking-[.2em] text-white/60 sm:left-10 sm:flex lg:left-16"><span className="h-2 w-2 rounded-full bg-[#f9937e]"/> LOS PALMAS, OLADEVX CITY <span className="ml-4 text-white/30">26° C · SUNSET</span></div>
+      <div className="absolute bottom-5 right-5 z-10 hidden font-mono text-[10px] tracking-[.2em] text-white/55 sm:right-10 sm:block lg:right-16">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <section id="world" className="relative overflow-hidden border-t border-[#e7a185]/25 bg-[#0b1119]">
+      <div className="section-image absolute inset-0"><img src="/images/city-night.jpg" alt="The fictional city at night with illuminated coastal roads" loading="lazy" className="h-full w-full object-cover object-center opacity-70"/></div>
+      <div className="relative z-10 mx-auto grid min-h-[570px] max-w-[1536px] items-center gap-10 px-5 py-24 sm:px-10 lg:grid-cols-[1fr_.55fr] lg:px-16">
+        <div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">01 / THE WORLD</p><h2 className="mt-5 font-display text-[clamp(4rem,8vw,8.5rem)] font-black uppercase leading-[.78] tracking-[-.03em]">EVERY CITY<br/>HAS A <span className="outlined">STORY.</span></h2><p className="font-body mt-8 max-w-lg text-[15px] leading-[1.8] text-white/67">This one is built on problems worth solving. From classrooms and clinics to property teams and creators, every district represents a real challenge and the product built to meet it.</p><button onClick={() => setPlaying(true)} className="group mt-8 flex items-center gap-3 border-b border-[#f59a83] pb-2 font-mono text-[11px] font-bold tracking-[.17em] text-[#f59a83]">TAKE THE WHEEL <Arrow diagonal/></button></div>
+        <div className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 self-end lg:mb-5"><div className="bg-[#0d1720]/90 p-5 sm:p-7"><p className="font-display text-5xl font-black text-white sm:text-7xl">05</p><p className="font-mono text-[9px] tracking-[.18em] text-[#f5a28a]">PRODUCT MISSIONS</p></div><div className="bg-[#0d1720]/90 p-5 sm:p-7"><p className="font-display text-5xl font-black text-white sm:text-7xl">04</p><p className="font-mono text-[9px] tracking-[.18em] text-[#f5a28a]">CLIENT PLATFORMS</p></div></div>
+      </div>
+    </section>
+
+    <section id="missions" className="scroll-mt-12 bg-[#101821] py-20 sm:py-28">
+      <div className="mx-auto max-w-[1536px] px-5 sm:px-10 lg:px-16">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/20 pb-8"><div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">02 / THE MISSIONS</p><h2 className="mt-4 font-display text-[clamp(4rem,8vw,8rem)] font-black uppercase leading-[.8] tracking-[-.03em]">PICK YOUR <span className="gradient-text">MISSION.</span></h2></div><p className="font-body max-w-[270px] text-sm leading-relaxed text-white/55">Five real products. Five problems worth solving. Select a mission to view the intel.</p></div>
+        <div className="grid gap-0 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="border-b border-white/20 lg:border-b-0 lg:border-r">{PRODUCTS.map((p,i)=><button key={p.name} onClick={()=>setSelected(i)} className={`mission-row flex w-full items-center gap-5 border-b border-white/15 px-2 py-5 text-left sm:px-5 sm:py-6 ${selected===i?'bg-[#f28e79]/10':''}`}><span className={`font-mono text-[11px] ${selected===i?'text-[#ffad92]':'text-white/35'}`}>0{i+1}</span><span className="min-w-0 flex-1"><span className={`block font-display text-[23px] font-extrabold uppercase leading-none sm:text-[32px] ${selected===i?'text-white':'text-white/55'}`}>{p.name}</span><span className="mt-1.5 block truncate font-mono text-[9px] tracking-[.15em] text-white/40">{p.sector.toUpperCase()}</span></span><span className={`text-xl ${selected===i?'text-[#ffab91]':'text-white/25'}`}>↗</span></button>)}</div>
+          <div key={selected} className="fade-in relative min-h-[520px] overflow-hidden bg-[#13202a] sm:min-h-[600px]"><img src={selected%2===0?'/images/mission-city.jpg':'/images/city-night.jpg'} alt="Cinematic fictional city environment" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40"/><div className="absolute inset-0 bg-gradient-to-t from-[#101821] via-[#101821]/75 to-transparent"/><div className="relative flex h-full min-h-[520px] flex-col justify-end p-6 sm:min-h-[600px] sm:p-10 lg:p-12"><p className="font-mono text-[10px] tracking-[.25em] text-[#ffb09a]">MISSION 0{selected+1} / {['THE ACADEMY','THE CAMPUS','THE DISTRICT','THE SANCTUARY','THE CLINIC'][selected]}</p><h3 className="mt-3 font-display text-[clamp(3.5rem,6vw,7.5rem)] font-black uppercase leading-[.83] tracking-tight">{PRODUCTS[selected].name}</h3><p className="font-body mt-5 max-w-[580px] text-sm leading-[1.75] text-white/75">{PRODUCTS[selected].tagline}</p><div className="mt-6 border-l-[3px] border-[#f69079] pl-4"><p className="font-mono text-[9px] font-bold tracking-[.2em] text-[#ffa38b]">THE PROBLEM</p><p className="font-body mt-1.5 max-w-[570px] text-[13px] leading-relaxed text-white/65">{PRODUCTS[selected].problem}</p></div><div className="mt-6 flex flex-wrap items-center gap-4"><button onClick={()=>setPlaying(true)} className="game-button group">PLAY THIS WORLD <Arrow diagonal/></button>{PRODUCTS[selected].liveUrl && <a href={PRODUCTS[selected].liveUrl} target="_blank" rel="noreferrer" className="game-button-outline group">VISIT PRODUCT <Arrow diagonal/></a>}</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="creator" className="relative min-h-[710px] scroll-mt-10 overflow-hidden bg-[#13202a]"><img src="/images/character.jpg" alt="Original fictional character portrait overlooking a coastal city" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[65%_center]"/><div className="absolute bottom-4 right-5 z-20 font-mono text-[8px] tracking-[.14em] text-white/45 sm:right-10">ORIGINAL FICTIONAL CHARACTER ART</div><div className="absolute inset-0 bg-gradient-to-r from-[#0d151e] via-[#0d151e]/85 to-[#0d151e]/25 max-md:bg-gradient-to-t max-md:from-[#0d151e] max-md:via-[#0d151e]/70 max-md:to-transparent"/><div className="relative mx-auto flex min-h-[710px] max-w-[1536px] items-end px-5 py-20 sm:px-10 lg:items-center lg:px-16"><div className="max-w-[680px]"><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">03 / THE CREATOR</p><h2 className="mt-5 font-display text-[clamp(4.5rem,9vw,10rem)] font-black uppercase leading-[.78] tracking-[-.035em]">MEET THE<br/><span className="outlined">BUILDER.</span></h2><p className="mt-8 font-display text-2xl font-bold uppercase tracking-[.08em]">OLAMIDE EMMANUEL STEPHEN</p><p className="font-body mt-3 max-w-[540px] text-[14px] leading-[1.8] text-white/72">Independent software developer, product builder and technology consultant. I turn practical ideas into dependable digital products and help businesses automate the work that slows them down.</p><div className="mt-7 flex flex-wrap gap-3 font-mono text-[9px] tracking-[.14em] text-[#f5aa96]"><span className="border border-[#f5aa96]/40 px-3 py-2">WEB & MOBILE</span><span className="border border-[#f5aa96]/40 px-3 py-2">AUTOMATION</span><span className="border border-[#f5aa96]/40 px-3 py-2">LAGOS, NIGERIA</span></div></div></div></section>
+
+    <section className="bg-[#ece5d8] py-20 text-[#14212a] sm:py-28"><div className="mx-auto max-w-[1536px] px-5 sm:px-10 lg:px-16"><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#d36b5e]">04 / HOW IT GETS DONE</p><div className="mt-4 flex flex-wrap items-end justify-between gap-5"><h2 className="font-display text-[clamp(4rem,8vw,8rem)] font-black uppercase leading-[.8] tracking-[-.035em]">THE <span className="text-[#d66f5e]">PLAYBOOK.</span></h2><p className="font-body max-w-[300px] text-sm leading-relaxed text-[#14212a]/60">Great software is measured by how cleanly it solves a problem and holds up under real daily use.</p></div><div className="mt-12 grid border-t border-[#14212a]/25 sm:grid-cols-2 lg:grid-cols-3">{PROCESS_STEPS.map((step,i)=><div key={step.title} className="group border-b border-[#14212a]/25 p-6 transition-colors hover:bg-white/40 sm:border-r sm:p-8"><span className="font-mono text-[11px] text-[#c96358]">CHAPTER 0{i+1}</span><h3 className="mt-7 font-display text-3xl font-black uppercase leading-none transition-transform group-hover:translate-x-1">{step.title}</h3><p className="font-body mt-4 max-w-sm text-[13px] leading-[1.8] text-[#14212a]/65">{step.body}</p></div>)}</div></div></section>
+
+    <section id="contact" className="relative scroll-mt-10 overflow-hidden bg-[#0b1119] py-20 sm:py-28"><div className="absolute inset-0 opacity-20"><img src="/images/city-night.jpg" alt="" loading="lazy" className="h-full w-full object-cover"/></div><div className="absolute inset-0 bg-gradient-to-r from-[#0b1119] via-[#0b1119]/90 to-[#0b1119]/65"/><div className="relative mx-auto grid max-w-[1536px] gap-12 px-5 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-16"><div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">05 / NEW MISSION</p><h2 className="mt-5 font-display text-[clamp(4.5rem,9vw,9rem)] font-black uppercase leading-[.78] tracking-[-.035em]">LET'S BUILD<br/><span className="gradient-text">WHAT'S NEXT.</span></h2><p className="font-body mt-8 max-w-md text-sm leading-[1.8] text-white/65">Got a product idea or a business problem that needs a better system? Send a brief. Let's turn the next big idea into something real.</p><a href="mailto:hello@oladevx.com" className="mt-8 inline-block border-b border-[#fba48d] pb-2 font-display text-2xl font-bold text-[#fba48d] hover:text-white">hello@oladevx.com ↗</a></div><form onSubmit={sendBrief} className="self-center border border-white/25 bg-[#111c26]/90 p-6 backdrop-blur-md sm:p-9"><p className="font-mono text-[10px] tracking-[.23em] text-[#ff9f88]">MISSION BRIEF / TRANSMISSION 001</p><h3 className="mt-3 font-display text-4xl font-black uppercase">TELL ME THE PLAN.</h3><div className="mt-6 space-y-5"><label className="block"><span className="font-mono text-[10px] tracking-[.2em] text-white/60">YOUR NAME</span><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Your name" className="font-body mt-2 w-full border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#ff9e86]"/></label><label className="block"><span className="font-mono text-[10px] tracking-[.2em] text-white/60">EMAIL ADDRESS</span><input type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@company.com" className="font-body mt-2 w-full border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#ff9e86]"/></label><label className="block"><span className="font-mono text-[10px] tracking-[.2em] text-white/60">THE MISSION</span><textarea value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="What are we building?" rows={4} className="font-body mt-2 w-full resize-none border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#ff9e86]"/></label></div>{formError && <p role="alert" className="font-body mt-3 text-xs text-[#ff9e86]">{formError}</p>}<button type="submit" className="game-button mt-7 w-full">OPEN EMAIL & SEND BRIEF ↗</button><p className="font-body mt-4 text-xs text-white/45">This opens your email app with your brief prefilled.</p></form></div></section>
+
+    <footer className="border-t border-white/15 bg-[#070c12] px-5 py-7 sm:px-10 lg:px-16"><div className="mx-auto flex max-w-[1408px] flex-wrap items-center justify-between gap-4"><p className="font-display text-2xl font-black italic">OLADEVX<span className="text-[#f7967d]">.</span><span className="ml-2 align-middle font-mono text-[8px] font-normal not-italic tracking-[.2em] text-white/40">CITY</span></p><p className="font-mono text-[9px] tracking-[.14em] text-white/45">© 2026 OLADEVX. IDEAS TO IMPACT. POWERED BY TECH.</p><button onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} className="font-mono text-[10px] tracking-[.17em] text-[#f69b83]">BACK TO TOP ↑</button></div></footer>
+
+    {playing && <Suspense fallback={<div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b1119] font-display text-3xl font-black tracking-wider">LOADING CITY...</div>}><Game onClose={() => setPlaying(false)} /></Suspense>}
+  </main>;
+}
