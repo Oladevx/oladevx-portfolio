@@ -39,6 +39,10 @@ button { cursor: pointer; }
 .game-hud { font-family: 'Space Mono',monospace; text-shadow: 1px 1px 2px #000; }
 .touch-button { touch-action:none; user-select:none; -webkit-user-select:none; border:1px solid rgba(255,255,255,.35); background:rgba(10,20,27,.55); backdrop-filter:blur(8px); color:#fff; }
 .touch-button:active, .touch-button.is-pressed { background:rgba(242,126,99,.65); border-color:#ffd4c0; }
+.creator-photo { object-position: center 14%; }
+@media (min-width: 1024px) {
+  .creator-photo { left: auto; right: 0; width: 56%; object-position: center 18%; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%); mask-image: linear-gradient(to right, transparent 0%, #000 30%); }
+}
 @media (max-width: 700px) {
  .hero-vignette { background: linear-gradient(0deg,rgba(5,9,14,.97) 0%,rgba(6,12,19,.63) 45%,rgba(6,12,19,.20) 100%); }
  .section-image:after { background:linear-gradient(0deg,#0b1119 0%,rgba(11,17,25,.7) 53%,rgba(11,17,25,.2) 100%); }
