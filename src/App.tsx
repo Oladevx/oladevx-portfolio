@@ -105,56 +105,7 @@ export default function App() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/20 pb-8"><div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">02 / THE MISSIONS</p><h2 className="mt-4 font-display text-[clamp(4rem,8vw,8rem)] font-black uppercase leading-[.8] tracking-[-.03em]">PICK YOUR <span className="gradient-text">MISSION.</span></h2></div><p className="font-body max-w-[270px] text-sm leading-relaxed text-white/55">Six real products. Six problems worth solving. Select a mission to view the intel.</p></div>
         <div className="grid gap-0 lg:grid-cols-[.85fr_1.15fr]">
           <div className="border-b border-white/20 lg:border-b-0 lg:border-r">{PRODUCTS.map((p,i)=><button key={p.name} onClick={()=>setSelected(i)} className={`mission-row flex w-full items-center gap-5 border-b border-white/15 px-2 py-5 text-left sm:px-5 sm:py-6 ${selected===i?'bg-[#f28e79]/10':''}`}><span className={`font-mono text-[11px] ${selected===i?'text-[#ffad92]':'text-white/35'}`}>{String(i+1).padStart(2,'0')}</span><span className="min-w-0 flex-1"><span className={`block font-display text-[23px] font-extrabold uppercase leading-none sm:text-[32px] ${selected===i?'text-white':'text-white/55'}`}>{p.name}</span><span className="mt-1.5 block truncate font-mono text-[9px] tracking-[.15em] text-white/40">{p.sector.toUpperCase()}</span></span><span className={`text-xl ${selected===i?'text-[#ffab91]':'text-white/25'}`}>↗</span></button>)}</div>
-          {activeShots?.length && activeShot ? (
-            <div key={selected} className="fade-in relative flex min-h-[520px] flex-col justify-between overflow-hidden bg-[#13202a] p-5 sm:min-h-[600px] sm:p-8 lg:p-10">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(184,137,74,0.16),transparent_60%)]" />
-              <div className="relative z-10">
-                <div className="overflow-hidden border border-white/20 bg-[#0b1119] shadow-[0_24px_60px_rgba(0,0,0,.55)]">
-                  <div className="flex items-center justify-between gap-3 border-b border-white/15 bg-[#0e1720] px-3 py-2">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="flex shrink-0 gap-1.5" aria-hidden="true"><span className="h-2.5 w-2.5 rounded-full bg-[#e86665]/80"/><span className="h-2.5 w-2.5 rounded-full bg-[#d9962e]/80"/><span className="h-2.5 w-2.5 rounded-full bg-[#3f8a63]/80"/></span>
-                      <span className="truncate font-mono text-[9px] tracking-[.12em] text-white/55">{activeProduct.liveLabel ?? activeProduct.name.toLowerCase()}</span>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <span className="font-mono text-[9px] tracking-[.14em] text-[#ffb09a]">{String(shotIdx+1).padStart(2,'0')} / {String(activeShots.length).padStart(2,'0')}</span>
-                      <button type="button" onClick={()=>setShotIdx(i=>(i-1+activeShots.length)%activeShots.length)} aria-label="Previous screenshot" className="flex h-6 w-6 items-center justify-center border border-white/20 font-mono text-[11px] text-white/75 transition-colors hover:border-white hover:bg-white/10 hover:text-white">‹</button>
-                      <button type="button" onClick={()=>setShotIdx(i=>(i+1)%activeShots.length)} aria-label="Next screenshot" className="flex h-6 w-6 items-center justify-center border border-white/20 font-mono text-[11px] text-white/75 transition-colors hover:border-white hover:bg-white/10 hover:text-white">›</button>
-                      <button type="button" onClick={()=>setLightbox(true)} aria-label="Expand screenshot" title="View full size" className="flex h-6 w-6 items-center justify-center border border-white/20 font-mono text-[10px] text-white/75 transition-colors hover:border-white hover:bg-white/10 hover:text-white">⤢</button>
-                    </div>
-                  </div>
-                  <button type="button" onClick={()=>setLightbox(true)} className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#0a1017] text-left" aria-label={`Inspect ${activeShot.label} screenshot full screen`}>
-                    <img key={activeShot.src} src={activeShot.src} alt={`${activeProduct.name} — ${activeShot.label}: ${activeShot.caption}`} className="fade-in h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]" />
-                    <span className="pointer-events-none absolute bottom-2.5 right-2.5 border border-white/25 bg-[#0a1017]/80 px-2.5 py-1 font-mono text-[9px] tracking-[.14em] text-white/85 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">EXPAND ⤢</span>
-                  </button>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0d161f] px-3 py-2">
-                    <span className="font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#ffb09a]">{activeShot.label}</span>
-                    <span className="font-body text-[11px] text-white/60">{activeShot.caption}</span>
-                  </div>
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
-                  {activeShots.map((shot, i) => (
-                    <button key={shot.src} type="button" onClick={()=>setShotIdx(i)} aria-label={`Show ${shot.label}`} aria-pressed={shotIdx===i} className={`group relative aspect-[16/10] overflow-hidden border transition-all ${shotIdx===i?'border-[#ff9f88] ring-1 ring-[#ff9f88]/60':'border-white/15 opacity-55 hover:border-white/50 hover:opacity-100'}`}>
-                      <img src={shot.src} alt={shot.label} loading="lazy" className="h-full w-full object-cover object-top" />
-                      <span className={`absolute bottom-0 left-0 bg-[#0a1017]/85 px-1 font-mono text-[8px] ${shotIdx===i?'text-[#ffae94]':'text-white/60'}`}>{String(i+1).padStart(2,'0')}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="relative z-10 mt-7">
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="font-mono text-[10px] tracking-[.25em] text-[#ffb09a]">MISSION {String(selected+1).padStart(2,'0')} / {activeProduct.district}</p>
-                  <span className="border border-[#3f8a63]/60 bg-[#3f8a63]/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[.15em] text-[#74e7ba]">{activeProduct.status.label}</span>
-                </div>
-                <h3 className="mt-2 font-display text-[clamp(3rem,5vw,5.4rem)] font-black uppercase leading-[.84] tracking-tight">{activeProduct.name}</h3>
-                <p className="font-body mt-4 max-w-[600px] text-sm leading-[1.7] text-white/75">{activeProduct.tagline}</p>
-                <div className="mt-4 border-l-[3px] border-[#f69079] pl-4"><p className="font-mono text-[9px] font-bold tracking-[.2em] text-[#ffa38b]">THE PROBLEM</p><p className="font-body mt-1 max-w-[590px] text-[13px] leading-relaxed text-white/65">{activeProduct.problem}</p></div>
-                <div className="mt-5 flex flex-wrap gap-2">{activeProduct.stack.map(tech => <span key={tech} className="border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[9px] tracking-[.12em] text-white/65">{tech}</span>)}</div>
-                <div className="mt-6 flex flex-wrap items-center gap-4"><button onClick={()=>setPlaying(true)} className="game-button group">PLAY THIS WORLD <Arrow diagonal/></button>{activeProduct.liveUrl && <a href={activeProduct.liveUrl} target="_blank" rel="noreferrer" className="game-button-outline group">VISIT PRODUCT <Arrow diagonal/></a>}</div>
-              </div>
-            </div>
-          ) : (
-            <div key={selected} className="fade-in relative min-h-[520px] overflow-hidden bg-[#13202a] sm:min-h-[600px]"><img src={selected%2===0?'/images/mission-city.jpg':'/images/city-night.jpg'} alt="Cinematic fictional city environment" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40"/><div className="absolute inset-0 bg-gradient-to-t from-[#101821] via-[#101821]/75 to-transparent"/><div className="relative flex h-full min-h-[520px] flex-col justify-end p-6 sm:min-h-[600px] sm:p-10 lg:p-12"><p className="font-mono text-[10px] tracking-[.25em] text-[#ffb09a]">MISSION {String(selected+1).padStart(2,'0')} / {activeProduct.district}</p><h3 className="mt-3 font-display text-[clamp(3.5rem,6vw,7.5rem)] font-black uppercase leading-[.83] tracking-tight">{activeProduct.name}</h3><p className="font-body mt-5 max-w-[580px] text-sm leading-[1.75] text-white/75">{activeProduct.tagline}</p><div className="mt-6 border-l-[3px] border-[#f69079] pl-4"><p className="font-mono text-[9px] font-bold tracking-[.2em] text-[#ffa38b]">THE PROBLEM</p><p className="font-body mt-1.5 max-w-[570px] text-[13px] leading-relaxed text-white/65">{activeProduct.problem}</p></div><div className="mt-6 flex flex-wrap items-center gap-4"><button onClick={()=>setPlaying(true)} className="game-button group">PLAY THIS WORLD <Arrow diagonal/></button>{activeProduct.liveUrl && <a href={activeProduct.liveUrl} target="_blank" rel="noreferrer" className="game-button-outline group">VISIT PRODUCT <Arrow diagonal/></a>}</div></div></div>
-          )}
+          <div key={selected} className="fade-in relative min-h-[520px] overflow-hidden bg-[#13202a] sm:min-h-[600px]"><img src={selected%2===0?'/images/mission-city.jpg':'/images/city-night.jpg'} alt="Cinematic fictional city environment" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40"/><div className="absolute inset-0 bg-gradient-to-t from-[#101821] via-[#101821]/75 to-transparent"/><div className="relative flex h-full min-h-[520px] flex-col justify-end p-6 sm:min-h-[600px] sm:p-10 lg:p-12"><p className="font-mono text-[10px] tracking-[.25em] text-[#ffb09a]">MISSION {String(selected+1).padStart(2,'0')} / {activeProduct.district}</p><h3 className="mt-3 font-display text-[clamp(3.5rem,6vw,7.5rem)] font-black uppercase leading-[.83] tracking-tight">{activeProduct.name}</h3><p className="font-body mt-5 max-w-[580px] text-sm leading-[1.75] text-white/75">{activeProduct.tagline}</p><div className="mt-6 border-l-[3px] border-[#f69079] pl-4"><p className="font-mono text-[9px] font-bold tracking-[.2em] text-[#ffa38b]">THE PROBLEM</p><p className="font-body mt-1.5 max-w-[570px] text-[13px] leading-relaxed text-white/65">{activeProduct.problem}</p></div><div className="mt-6 flex flex-wrap items-center gap-4"><button onClick={()=>setPlaying(true)} className="game-button group">PLAY THIS WORLD <Arrow diagonal/></button>{activeProduct.liveUrl && <a href={activeProduct.liveUrl} target="_blank" rel="noreferrer" className="game-button-outline group">VISIT PRODUCT <Arrow diagonal/></a>}</div>{activeShots?.length ? <button type="button" onClick={()=>setLightbox(true)} className="group mt-5 inline-flex w-fit items-center gap-2 border-b border-[#f59a83]/70 pb-1 font-mono text-[10px] font-bold tracking-[.17em] text-[#f59a83] transition-colors hover:border-white hover:text-white">VIEW MOCKUPS ({activeShots.length}) <Arrow diagonal/></button> : null}</div></div>
         </div>
       </div>
     </section>
@@ -182,7 +133,15 @@ export default function App() {
             </div>
           </div>
           <div className="overflow-hidden border border-white/20 bg-[#0a1017] shadow-2xl">
-            <img src={activeShot.src} alt={`${activeProduct.name} — ${activeShot.label}`} className="max-h-[76vh] w-full object-contain" />
+            <img src={activeShot.src} alt={`${activeProduct.name} — ${activeShot.label}`} className="max-h-[66vh] w-full object-contain" />
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+            {activeShots.map((shot, i) => (
+              <button key={shot.src} type="button" onClick={()=>setShotIdx(i)} aria-label={`Show ${shot.label}`} aria-pressed={shotIdx===i} className={`relative aspect-[16/10] overflow-hidden border transition-all ${shotIdx===i?'border-[#ff9f88] ring-1 ring-[#ff9f88]/60':'border-white/15 opacity-55 hover:border-white/50 hover:opacity-100'}`}>
+                <img src={shot.src} alt={shot.label} loading="lazy" className="h-full w-full object-cover object-top" />
+                <span className={`absolute bottom-0 left-0 bg-[#0a1017]/85 px-1 font-mono text-[8px] ${shotIdx===i?'text-[#ffae94]':'text-white/60'}`}>{String(i+1).padStart(2,'0')}</span>
+              </button>
+            ))}
           </div>
         </div>
       </div>
