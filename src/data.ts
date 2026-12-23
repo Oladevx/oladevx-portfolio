@@ -38,7 +38,7 @@ export const DISCIPLINES: Discipline[] = [
     description:
       "Editorial, conversion-focused brand and commercial web experiences. Fast, accessible and structured around clarity — built to make a business legible the moment it loads.",
     builds: ["Next.js", "GSAP motion", "Tailwind CSS", "Core Web Vitals"],
-    products: "Oladevx · Thoram Group corporate platform",
+    products: "Oladevx · LUXE LAGOS · Thoram Group corporate platform",
   },
   {
     index: "03",
@@ -58,8 +58,15 @@ export const DISCIPLINES: Discipline[] = [
   },
 ];
 
+export interface ProductShot {
+  src: string;
+  label: string;
+  caption: string;
+}
+
 export interface Product {
   index: string;
+  district: string;
   sector: string;
   name: string;
   status: { label: string; tone: Tone };
@@ -72,11 +79,13 @@ export interface Product {
   liveLabel?: string;
   notes: { heading: string; body: string }[];
   specs: string[];
+  shots?: ProductShot[];
 }
 
 export const PRODUCTS: Product[] = [
   {
     index: "01",
+    district: "THE ACADEMY",
     sector: "Software & AI Engineering Education",
     name: "VibeCodingCodex",
     status: { label: "Live", tone: "moss" },
@@ -107,6 +116,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     index: "02",
+    district: "THE CAMPUS",
     sector: "Education Technology Platform",
     name: "EduThoram OS",
     status: { label: "Live", tone: "moss" },
@@ -137,6 +147,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     index: "03",
+    district: "THE DISTRICT",
     sector: "Real Estate Technology Platform",
     name: "ScaleWealth & Nissie",
     status: { label: "Production", tone: "amber" },
@@ -165,6 +176,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     index: "04",
+    district: "THE SANCTUARY",
     sector: "Faith & Personal Study Mobile App",
     name: "Manna Holy Bible",
     status: { label: "Release Ready", tone: "cobalt" },
@@ -193,6 +205,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     index: "05",
+    district: "THE CLINIC",
     sector: "Digital Health Application",
     name: "HealthBase",
     status: { label: "Release Ready", tone: "cobalt" },
@@ -218,6 +231,69 @@ export const PRODUCTS: Product[] = [
       },
     ],
     specs: ["Encrypted local store", "Trend charting engine", "Vector PDF export"],
+  },
+  {
+    index: "06",
+    district: "THE HOUSE",
+    sector: "Luxury Fashion & E-Commerce",
+    name: "LUXE LAGOS",
+    status: { label: "Live", tone: "moss" },
+    accent: "#b8894a",
+    tagline:
+      "A luxury bags and footwear storefront built for Lagos and Abuja shoppers — pairing an editorial hero, live video unboxing cards, and curated bag-and-shoe matching sets.",
+    problem:
+      "Fashion shoppers buying leather goods online hesitate when static photos hide real texture, interior space, and how pieces pair together for weddings and Owambe events.",
+    features: [
+      "Live video catalogue cards showing real bag texture and what fits inside",
+      "Curated matching bag-and-shoe sets with automatic bundle savings",
+      "Detailed product pages with colour swatches, quick-add bag actions, and care accordions",
+    ],
+    stack: ["Flutter", "Dart", "Flutter Web", "Firebase Hosting"],
+    liveUrl: "https://demoonlinebags.web.app",
+    liveLabel: "demoonlinebags.web.app",
+    notes: [
+      {
+        heading: "Show before checkout",
+        body: "Every featured piece pairs high-resolution photography with a live video showcase directly inside the catalogue grid, letting shoppers inspect stitching, gloss, and interior compartments before adding to bag.",
+      },
+      {
+        heading: "Built for local commerce",
+        body: "From Naira pricing and bundle deals to pay-on-delivery messaging across Lagos and Abuja, the storefront removes the friction between discovering an Owambe set and placing an order.",
+      },
+    ],
+    specs: ["Live video catalogue", "Matching set bundles", "Flutter Web on Firebase"],
+    shots: [
+      {
+        src: "/images/luxe/luxe-home-hero.jpg",
+        label: "Storefront Hero",
+        caption: "Editorial carousel with promo ticker, navigation, and featured 2026 collection hero.",
+      },
+      {
+        src: "/images/luxe/luxe-style-categories.jpg",
+        label: "Style Categories",
+        caption: "Shop by style row across tote, crossbody, shoulder, party clutch, mini, and comfy heel collections.",
+      },
+      {
+        src: "/images/luxe/luxe-video-catalogue.jpg",
+        label: "Video Catalogue",
+        caption: "Dark Watch Before You Buy showcase with live unboxing cards, pricing, and quick add-to-bag controls.",
+      },
+      {
+        src: "/images/luxe/luxe-shop-grid.jpg",
+        label: "Shop Grid",
+        caption: "12-item bags and shoes catalogue grid featuring video badges, wishlist toggles, and savings tags.",
+      },
+      {
+        src: "/images/luxe/luxe-product-detail.jpg",
+        label: "Product Detail",
+        caption: "Kosa Luxe Gloss Croc-Embossed Executive Tote page with colour swatches, bag actions, and care accordions.",
+      },
+      {
+        src: "/images/luxe/luxe-matching-sets.jpg",
+        label: "Matching Sets",
+        caption: "Owambe & wedding pairing page bundling complementary pieces with 10–15% buy-together savings.",
+      },
+    ],
   },
 ];
 
@@ -305,14 +381,14 @@ export const STACK_AREAS: StackArea[] = [
     name: "Frontend Development",
     description: "Fast, accessible web interfaces and interactive browser workspaces.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Monaco Editor"],
-    applied: "VibeCodingCodex, EduThoram OS, Thoram Group",
+    applied: "VibeCodingCodex, EduThoram OS, LUXE LAGOS, Thoram Group",
   },
   {
     index: "02",
     name: "Mobile Application Development",
     description: "Offline-capable cross-platform apps built for iOS and Android.",
     tags: ["Flutter", "Dart", "React Native", "Riverpod", "GoRouter", "Drift SQLite", "Capacitor"],
-    applied: "HealthBase, Manna Holy Bible, ScaleWealth & Nissie",
+    applied: "HealthBase, Manna Holy Bible, ScaleWealth & Nissie, LUXE LAGOS",
   },
   {
     index: "03",
@@ -326,7 +402,7 @@ export const STACK_AREAS: StackArea[] = [
     name: "Cloud & Deployment",
     description: "Predictable edge hosting, containerized services, and mobile store releases.",
     tags: ["Firebase Hosting & Functions", "Google Cloud Run", "Docker", "GitHub Actions CI/CD", "Play (.aab) / App Store (.ipa)"],
-    applied: "Oladevx, HealthBase, QYENOS, EduThoram OS",
+    applied: "Oladevx, LUXE LAGOS, HealthBase, QYENOS, EduThoram OS",
   },
   {
     index: "05",
@@ -345,10 +421,10 @@ export const STACK_AREAS: StackArea[] = [
 ];
 
 export const STATS = [
-  { value: 5, suffix: "", label: "Ecosystem products" },
+  { value: 6, suffix: "", label: "Ecosystem products" },
   { value: 4, suffix: "", label: "Client platforms" },
   { value: 6, suffix: "", label: "Practice areas" },
-  { value: 9, suffix: "+", label: "Live deployments" },
+  { value: 10, suffix: "+", label: "Live deployments" },
 ];
 
 export const TICKER_ITEMS = [
@@ -357,6 +433,7 @@ export const TICKER_ITEMS = [
   "ScaleWealth & Nissie",
   "Manna Holy Bible",
   "HealthBase",
+  "LUXE LAGOS",
   "Build",
   "Automate",
   "Scale",
@@ -370,7 +447,8 @@ export const TERMINAL_LINES: { prompt?: boolean; text: string; tag?: { label: st
   { text: "ScaleWealth & Nissie", tag: { label: "PRODUCTION", tone: "amber" } },
   { text: "Manna Holy Bible", tag: { label: "RELEASE READY", tone: "cobalt" } },
   { text: "HealthBase", tag: { label: "RELEASE READY", tone: "cobalt" } },
-  { text: "9 platforms tracked · ownership 100% · uptime nominal" },
+  { text: "LUXE LAGOS", tag: { label: "LIVE", tone: "moss" } },
+  { text: "10 platforms tracked · ownership 100% · uptime nominal" },
 ];
 
 /* ---------------- OS layer ---------------- */
@@ -398,7 +476,7 @@ export interface AppDef {
 export const APPS: AppDef[] = [
   { id: "readme", name: "ReadMe", file: "README.txt", desc: "Start here — welcome to Oladevx OS", w: 680, h: 560 },
   { id: "about", name: "About", file: "olamide.profile", desc: "Olamide Emmanuel Stephen — founder", w: 820, h: 600 },
-  { id: "ecosystem", name: "Ecosystem", file: "ecosystem/", desc: "5 products · problem-first case files", w: 940, h: 620, pinned: true },
+  { id: "ecosystem", name: "Ecosystem", file: "ecosystem/", desc: "6 products · problem-first case files", w: 940, h: 620, pinned: true },
   { id: "practice", name: "Practice", file: "services.cfg", desc: "Four disciplines, one standard", w: 800, h: 580 },
   { id: "process", name: "Task Manager", file: "process.exe", desc: "The 6-step delivery kernel", w: 880, h: 620 },
   { id: "stack", name: "System Specs", file: "drivers.sys", desc: "Technologies proven in production", w: 880, h: 620 },
@@ -410,7 +488,7 @@ export const BOOT_LINES = [
   "OLADEVX BIOS v2.6.0 — IDEAS TO IMPACT",
   "CPU ......... Olamide Emmanuel Stephen @ founder-clock",
   "MEM CHECK ... Flutter · Next.js · Supabase · Firebase · OK",
-  "MOUNT /ecosystem ......... 5 products ......... OK",
+  "MOUNT /ecosystem ......... 6 products ......... OK",
   "MOUNT /clients ........... 4 platforms ........ OK",
   "MOUNT /automation ........ pipelines armed .... OK",
   "WINDOW MANAGER ........... oladevxwm v26 ...... OK",

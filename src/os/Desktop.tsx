@@ -270,7 +270,7 @@ function Widgets() {
         </p>
         <div className="mt-2.5 space-y-2">
           {[
-            ["5 products", "bg-moss"],
+            ["6 products", "bg-moss"],
             ["4 client platforms", "bg-amber"],
             ["6 practice areas", "bg-cobalt"],
           ].map(([label, dot]) => (

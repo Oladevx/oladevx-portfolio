@@ -17,13 +17,36 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState(0);
+  const [shotIdx, setShotIdx] = useState(0);
+  const [lightbox, setLightbox] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [formError, setFormError] = useState('');
 
+  const activeProduct = PRODUCTS[selected];
+  const activeShots = activeProduct.shots;
+  const activeShot = activeShots?.[shotIdx];
+  const missionCount = String(PRODUCTS.length).padStart(2, '0');
+
   useEffect(() => {
-    document.body.style.overflow = playing ? 'hidden' : '';
+    setShotIdx(0);
+    setLightbox(false);
+  }, [selected]);
+
+  useEffect(() => {
+    document.body.style.overflow = playing || lightbox ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [playing]);
+  }, [playing, lightbox]);
+
+  useEffect(() => {
+    if (!lightbox || !activeShots?.length) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(false);
+      else if (e.key === 'ArrowRight') setShotIdx(i => (i + 1) % activeShots.length);
+      else if (e.key === 'ArrowLeft') setShotIdx(i => (i - 1 + activeShots.length) % activeShots.length);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox, activeShots]);
 
   const sendBrief = (event: FormEvent) => {
     event.preventDefault();
@@ -73,16 +96,65 @@ export default function App() {
       <div className="section-image absolute inset-0"><img src="/images/city-night.jpg" alt="The fictional city at night with illuminated coastal roads" loading="lazy" className="h-full w-full object-cover object-center opacity-70"/></div>
       <div className="relative z-10 mx-auto grid min-h-[570px] max-w-[1536px] items-center gap-10 px-5 py-24 sm:px-10 lg:grid-cols-[1fr_.55fr] lg:px-16">
         <div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">01 / THE WORLD</p><h2 className="mt-5 font-display text-[clamp(4rem,8vw,8.5rem)] font-black uppercase leading-[.78] tracking-[-.03em]">EVERY CITY<br/>HAS A <span className="outlined">STORY.</span></h2><p className="font-body mt-8 max-w-lg text-[15px] leading-[1.8] text-white/67">This one is built on problems worth solving. From classrooms and clinics to property teams and creators, every district represents a real challenge and the product built to meet it.</p><button onClick={() => setPlaying(true)} className="group mt-8 flex items-center gap-3 border-b border-[#f59a83] pb-2 font-mono text-[11px] font-bold tracking-[.17em] text-[#f59a83]">TAKE THE WHEEL <Arrow diagonal/></button></div>
-        <div className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 self-end lg:mb-5"><div className="bg-[#0d1720]/90 p-5 sm:p-7"><p className="font-display text-5xl font-black text-white sm:text-7xl">05</p><p className="font-mono text-[9px] tracking-[.18em] text-[#f5a28a]">PRODUCT MISSIONS</p></div><div className="bg-[#0d1720]/90 p-5 sm:p-7"><p className="font-display text-5xl font-black text-white sm:text-7xl">04</p><p className="font-mono text-[9px] tracking-[.18em] text-[#f5a28a]">CLIENT PLATFORMS</p></div></div>
+        <div className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 self-end lg:mb-5"><div className="bg-[#0d1720]/90 p-5 sm:p-7"><p className="font-display text-5xl font-black text-white sm:text-7xl">{missionCount}</p><p className="font-mono text-[9px] tracking-[.18em] text-[#f5a28a]">PRODUCT MISSIONS</p></div><div className="bg-[#0d1720]/90 p-5 sm:p-7"><p className="font-display text-5xl font-black text-white sm:text-7xl">04</p><p className="font-mono text-[9px] tracking-[.18em] text-[#f5a28a]">CLIENT PLATFORMS</p></div></div>
       </div>
     </section>
 
     <section id="missions" className="scroll-mt-12 bg-[#101821] py-20 sm:py-28">
       <div className="mx-auto max-w-[1536px] px-5 sm:px-10 lg:px-16">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/20 pb-8"><div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">02 / THE MISSIONS</p><h2 className="mt-4 font-display text-[clamp(4rem,8vw,8rem)] font-black uppercase leading-[.8] tracking-[-.03em]">PICK YOUR <span className="gradient-text">MISSION.</span></h2></div><p className="font-body max-w-[270px] text-sm leading-relaxed text-white/55">Five real products. Five problems worth solving. Select a mission to view the intel.</p></div>
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/20 pb-8"><div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">02 / THE MISSIONS</p><h2 className="mt-4 font-display text-[clamp(4rem,8vw,8rem)] font-black uppercase leading-[.8] tracking-[-.03em]">PICK YOUR <span className="gradient-text">MISSION.</span></h2></div><p className="font-body max-w-[270px] text-sm leading-relaxed text-white/55">Six real products. Six problems worth solving. Select a mission to view the intel.</p></div>
         <div className="grid gap-0 lg:grid-cols-[.85fr_1.15fr]">
-          <div className="border-b border-white/20 lg:border-b-0 lg:border-r">{PRODUCTS.map((p,i)=><button key={p.name} onClick={()=>setSelected(i)} className={`mission-row flex w-full items-center gap-5 border-b border-white/15 px-2 py-5 text-left sm:px-5 sm:py-6 ${selected===i?'bg-[#f28e79]/10':''}`}><span className={`font-mono text-[11px] ${selected===i?'text-[#ffad92]':'text-white/35'}`}>0{i+1}</span><span className="min-w-0 flex-1"><span className={`block font-display text-[23px] font-extrabold uppercase leading-none sm:text-[32px] ${selected===i?'text-white':'text-white/55'}`}>{p.name}</span><span className="mt-1.5 block truncate font-mono text-[9px] tracking-[.15em] text-white/40">{p.sector.toUpperCase()}</span></span><span className={`text-xl ${selected===i?'text-[#ffab91]':'text-white/25'}`}>↗</span></button>)}</div>
-          <div key={selected} className="fade-in relative min-h-[520px] overflow-hidden bg-[#13202a] sm:min-h-[600px]"><img src={selected%2===0?'/images/mission-city.jpg':'/images/city-night.jpg'} alt="Cinematic fictional city environment" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40"/><div className="absolute inset-0 bg-gradient-to-t from-[#101821] via-[#101821]/75 to-transparent"/><div className="relative flex h-full min-h-[520px] flex-col justify-end p-6 sm:min-h-[600px] sm:p-10 lg:p-12"><p className="font-mono text-[10px] tracking-[.25em] text-[#ffb09a]">MISSION 0{selected+1} / {['THE ACADEMY','THE CAMPUS','THE DISTRICT','THE SANCTUARY','THE CLINIC'][selected]}</p><h3 className="mt-3 font-display text-[clamp(3.5rem,6vw,7.5rem)] font-black uppercase leading-[.83] tracking-tight">{PRODUCTS[selected].name}</h3><p className="font-body mt-5 max-w-[580px] text-sm leading-[1.75] text-white/75">{PRODUCTS[selected].tagline}</p><div className="mt-6 border-l-[3px] border-[#f69079] pl-4"><p className="font-mono text-[9px] font-bold tracking-[.2em] text-[#ffa38b]">THE PROBLEM</p><p className="font-body mt-1.5 max-w-[570px] text-[13px] leading-relaxed text-white/65">{PRODUCTS[selected].problem}</p></div><div className="mt-6 flex flex-wrap items-center gap-4"><button onClick={()=>setPlaying(true)} className="game-button group">PLAY THIS WORLD <Arrow diagonal/></button>{PRODUCTS[selected].liveUrl && <a href={PRODUCTS[selected].liveUrl} target="_blank" rel="noreferrer" className="game-button-outline group">VISIT PRODUCT <Arrow diagonal/></a>}</div></div></div>
+          <div className="border-b border-white/20 lg:border-b-0 lg:border-r">{PRODUCTS.map((p,i)=><button key={p.name} onClick={()=>setSelected(i)} className={`mission-row flex w-full items-center gap-5 border-b border-white/15 px-2 py-5 text-left sm:px-5 sm:py-6 ${selected===i?'bg-[#f28e79]/10':''}`}><span className={`font-mono text-[11px] ${selected===i?'text-[#ffad92]':'text-white/35'}`}>{String(i+1).padStart(2,'0')}</span><span className="min-w-0 flex-1"><span className={`block font-display text-[23px] font-extrabold uppercase leading-none sm:text-[32px] ${selected===i?'text-white':'text-white/55'}`}>{p.name}</span><span className="mt-1.5 block truncate font-mono text-[9px] tracking-[.15em] text-white/40">{p.sector.toUpperCase()}</span></span><span className={`text-xl ${selected===i?'text-[#ffab91]':'text-white/25'}`}>↗</span></button>)}</div>
+          {activeShots?.length && activeShot ? (
+            <div key={selected} className="fade-in relative flex min-h-[520px] flex-col justify-between overflow-hidden bg-[#13202a] p-5 sm:min-h-[600px] sm:p-8 lg:p-10">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(184,137,74,0.16),transparent_60%)]" />
+              <div className="relative z-10">
+                <div className="overflow-hidden border border-white/20 bg-[#0b1119] shadow-[0_24px_60px_rgba(0,0,0,.55)]">
+                  <div className="flex items-center justify-between gap-3 border-b border-white/15 bg-[#0e1720] px-3 py-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="flex shrink-0 gap-1.5" aria-hidden="true"><span className="h-2.5 w-2.5 rounded-full bg-[#e86665]/80"/><span className="h-2.5 w-2.5 rounded-full bg-[#d9962e]/80"/><span className="h-2.5 w-2.5 rounded-full bg-[#3f8a63]/80"/></span>
+                      <span className="truncate font-mono text-[9px] tracking-[.12em] text-white/55">{activeProduct.liveLabel ?? activeProduct.name.toLowerCase()}</span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="font-mono text-[9px] tracking-[.14em] text-[#ffb09a]">{String(shotIdx+1).padStart(2,'0')} / {String(activeShots.length).padStart(2,'0')}</span>
+                      <button type="button" onClick={()=>setShotIdx(i=>(i-1+activeShots.length)%activeShots.length)} aria-label="Previous screenshot" className="flex h-6 w-6 items-center justify-center border border-white/20 font-mono text-[11px] text-white/75 transition-colors hover:border-white hover:bg-white/10 hover:text-white">‹</button>
+                      <button type="button" onClick={()=>setShotIdx(i=>(i+1)%activeShots.length)} aria-label="Next screenshot" className="flex h-6 w-6 items-center justify-center border border-white/20 font-mono text-[11px] text-white/75 transition-colors hover:border-white hover:bg-white/10 hover:text-white">›</button>
+                      <button type="button" onClick={()=>setLightbox(true)} aria-label="Expand screenshot" title="View full size" className="flex h-6 w-6 items-center justify-center border border-white/20 font-mono text-[10px] text-white/75 transition-colors hover:border-white hover:bg-white/10 hover:text-white">⤢</button>
+                    </div>
+                  </div>
+                  <button type="button" onClick={()=>setLightbox(true)} className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#0a1017] text-left" aria-label={`Inspect ${activeShot.label} screenshot full screen`}>
+                    <img key={activeShot.src} src={activeShot.src} alt={`${activeProduct.name} — ${activeShot.label}: ${activeShot.caption}`} className="fade-in h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]" />
+                    <span className="pointer-events-none absolute bottom-2.5 right-2.5 border border-white/25 bg-[#0a1017]/80 px-2.5 py-1 font-mono text-[9px] tracking-[.14em] text-white/85 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">EXPAND ⤢</span>
+                  </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0d161f] px-3 py-2">
+                    <span className="font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#ffb09a]">{activeShot.label}</span>
+                    <span className="font-body text-[11px] text-white/60">{activeShot.caption}</span>
+                  </div>
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+                  {activeShots.map((shot, i) => (
+                    <button key={shot.src} type="button" onClick={()=>setShotIdx(i)} aria-label={`Show ${shot.label}`} aria-pressed={shotIdx===i} className={`group relative aspect-[16/10] overflow-hidden border transition-all ${shotIdx===i?'border-[#ff9f88] ring-1 ring-[#ff9f88]/60':'border-white/15 opacity-55 hover:border-white/50 hover:opacity-100'}`}>
+                      <img src={shot.src} alt={shot.label} loading="lazy" className="h-full w-full object-cover object-top" />
+                      <span className={`absolute bottom-0 left-0 bg-[#0a1017]/85 px-1 font-mono text-[8px] ${shotIdx===i?'text-[#ffae94]':'text-white/60'}`}>{String(i+1).padStart(2,'0')}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="relative z-10 mt-7">
+                <div className="flex flex-wrap items-center gap-3">
+                  <p className="font-mono text-[10px] tracking-[.25em] text-[#ffb09a]">MISSION {String(selected+1).padStart(2,'0')} / {activeProduct.district}</p>
+                  <span className="border border-[#3f8a63]/60 bg-[#3f8a63]/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[.15em] text-[#74e7ba]">{activeProduct.status.label}</span>
+                </div>
+                <h3 className="mt-2 font-display text-[clamp(3rem,5vw,5.4rem)] font-black uppercase leading-[.84] tracking-tight">{activeProduct.name}</h3>
+                <p className="font-body mt-4 max-w-[600px] text-sm leading-[1.7] text-white/75">{activeProduct.tagline}</p>
+                <div className="mt-4 border-l-[3px] border-[#f69079] pl-4"><p className="font-mono text-[9px] font-bold tracking-[.2em] text-[#ffa38b]">THE PROBLEM</p><p className="font-body mt-1 max-w-[590px] text-[13px] leading-relaxed text-white/65">{activeProduct.problem}</p></div>
+                <div className="mt-5 flex flex-wrap gap-2">{activeProduct.stack.map(tech => <span key={tech} className="border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[9px] tracking-[.12em] text-white/65">{tech}</span>)}</div>
+                <div className="mt-6 flex flex-wrap items-center gap-4"><button onClick={()=>setPlaying(true)} className="game-button group">PLAY THIS WORLD <Arrow diagonal/></button>{activeProduct.liveUrl && <a href={activeProduct.liveUrl} target="_blank" rel="noreferrer" className="game-button-outline group">VISIT PRODUCT <Arrow diagonal/></a>}</div>
+              </div>
+            </div>
+          ) : (
+            <div key={selected} className="fade-in relative min-h-[520px] overflow-hidden bg-[#13202a] sm:min-h-[600px]"><img src={selected%2===0?'/images/mission-city.jpg':'/images/city-night.jpg'} alt="Cinematic fictional city environment" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40"/><div className="absolute inset-0 bg-gradient-to-t from-[#101821] via-[#101821]/75 to-transparent"/><div className="relative flex h-full min-h-[520px] flex-col justify-end p-6 sm:min-h-[600px] sm:p-10 lg:p-12"><p className="font-mono text-[10px] tracking-[.25em] text-[#ffb09a]">MISSION {String(selected+1).padStart(2,'0')} / {activeProduct.district}</p><h3 className="mt-3 font-display text-[clamp(3.5rem,6vw,7.5rem)] font-black uppercase leading-[.83] tracking-tight">{activeProduct.name}</h3><p className="font-body mt-5 max-w-[580px] text-sm leading-[1.75] text-white/75">{activeProduct.tagline}</p><div className="mt-6 border-l-[3px] border-[#f69079] pl-4"><p className="font-mono text-[9px] font-bold tracking-[.2em] text-[#ffa38b]">THE PROBLEM</p><p className="font-body mt-1.5 max-w-[570px] text-[13px] leading-relaxed text-white/65">{activeProduct.problem}</p></div><div className="mt-6 flex flex-wrap items-center gap-4"><button onClick={()=>setPlaying(true)} className="game-button group">PLAY THIS WORLD <Arrow diagonal/></button>{activeProduct.liveUrl && <a href={activeProduct.liveUrl} target="_blank" rel="noreferrer" className="game-button-outline group">VISIT PRODUCT <Arrow diagonal/></a>}</div></div></div>
+          )}
         </div>
       </div>
     </section>
@@ -94,6 +166,27 @@ export default function App() {
     <section id="contact" className="relative scroll-mt-10 overflow-hidden bg-[#0b1119] py-20 sm:py-28"><div className="absolute inset-0 opacity-20"><img src="/images/city-night.jpg" alt="" loading="lazy" className="h-full w-full object-cover"/></div><div className="absolute inset-0 bg-gradient-to-r from-[#0b1119] via-[#0b1119]/90 to-[#0b1119]/65"/><div className="relative mx-auto grid max-w-[1536px] gap-12 px-5 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-16"><div><p className="font-mono text-[11px] font-bold tracking-[.3em] text-[#f49a83]">05 / NEW MISSION</p><h2 className="mt-5 font-display text-[clamp(4.5rem,9vw,9rem)] font-black uppercase leading-[.78] tracking-[-.035em]">LET'S BUILD<br/><span className="gradient-text">WHAT'S NEXT.</span></h2><p className="font-body mt-8 max-w-md text-sm leading-[1.8] text-white/65">Got a product idea or a business problem that needs a better system? Send a brief. Let's turn the next big idea into something real.</p><a href="mailto:hello@oladevx.com" className="mt-8 inline-block border-b border-[#fba48d] pb-2 font-display text-2xl font-bold text-[#fba48d] hover:text-white">hello@oladevx.com ↗</a></div><form onSubmit={sendBrief} className="self-center border border-white/25 bg-[#111c26]/90 p-6 backdrop-blur-md sm:p-9"><p className="font-mono text-[10px] tracking-[.23em] text-[#ff9f88]">MISSION BRIEF / TRANSMISSION 001</p><h3 className="mt-3 font-display text-4xl font-black uppercase">TELL ME THE PLAN.</h3><div className="mt-6 space-y-5"><label className="block"><span className="font-mono text-[10px] tracking-[.2em] text-white/60">YOUR NAME</span><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Your name" className="font-body mt-2 w-full border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#ff9e86]"/></label><label className="block"><span className="font-mono text-[10px] tracking-[.2em] text-white/60">EMAIL ADDRESS</span><input type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@company.com" className="font-body mt-2 w-full border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#ff9e86]"/></label><label className="block"><span className="font-mono text-[10px] tracking-[.2em] text-white/60">THE MISSION</span><textarea value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="What are we building?" rows={4} className="font-body mt-2 w-full resize-none border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#ff9e86]"/></label></div>{formError && <p role="alert" className="font-body mt-3 text-xs text-[#ff9e86]">{formError}</p>}<button type="submit" className="game-button mt-7 w-full">OPEN EMAIL & SEND BRIEF ↗</button><p className="font-body mt-4 text-xs text-white/45">This opens your email app with your brief prefilled.</p></form></div></section>
 
     <footer className="border-t border-white/15 bg-[#070c12] px-5 py-7 sm:px-10 lg:px-16"><div className="mx-auto flex max-w-[1408px] flex-wrap items-center justify-between gap-4"><p className="font-display text-2xl font-black italic">OLADEVX<span className="text-[#f7967d]">.</span><span className="ml-2 align-middle font-mono text-[8px] font-normal not-italic tracking-[.2em] text-white/40">CITY</span></p><p className="font-mono text-[9px] tracking-[.14em] text-white/45">© 2026 OLADEVX. IDEAS TO IMPACT. POWERED BY TECH.</p><button onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} className="font-mono text-[10px] tracking-[.17em] text-[#f69b83]">BACK TO TOP ↑</button></div></footer>
+
+    {lightbox && activeShots?.length && activeShot && (
+      <div className="fixed inset-0 z-[90] flex flex-col justify-center bg-[#060b11]/95 p-4 backdrop-blur-md sm:p-8" role="dialog" aria-modal="true" aria-label={`${activeProduct.name} screenshot preview`} onClick={()=>setLightbox(false)}>
+        <div className="mx-auto w-full max-w-6xl" onClick={e=>e.stopPropagation()}>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="font-mono text-[10px] tracking-[.2em] text-[#ffb09a]">{activeProduct.name} · {String(shotIdx+1).padStart(2,'0')} / {String(activeShots.length).padStart(2,'0')} · {activeShot.label.toUpperCase()}</p>
+              <p className="font-body mt-0.5 text-xs text-white/65">{activeShot.caption}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={()=>setShotIdx(i=>(i-1+activeShots.length)%activeShots.length)} aria-label="Previous screenshot" className="flex h-9 w-9 items-center justify-center border border-white/30 bg-black/40 font-mono text-sm text-white hover:border-white hover:bg-white/15">‹</button>
+              <button type="button" onClick={()=>setShotIdx(i=>(i+1)%activeShots.length)} aria-label="Next screenshot" className="flex h-9 w-9 items-center justify-center border border-white/30 bg-black/40 font-mono text-sm text-white hover:border-white hover:bg-white/15">›</button>
+              <button type="button" onClick={()=>setLightbox(false)} aria-label="Close preview" className="border border-white/40 bg-black/50 px-3 py-2 font-mono text-[10px] tracking-[.16em] text-white hover:bg-white/15">CLOSE [ESC]</button>
+            </div>
+          </div>
+          <div className="overflow-hidden border border-white/20 bg-[#0a1017] shadow-2xl">
+            <img src={activeShot.src} alt={`${activeProduct.name} — ${activeShot.label}`} className="max-h-[76vh] w-full object-contain" />
+          </div>
+        </div>
+      </div>
+    )}
 
     {playing && <Suspense fallback={<div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b1119] font-display text-3xl font-black tracking-wider">LOADING CITY...</div>}><Game onClose={() => setPlaying(false)} /></Suspense>}
   </main>;

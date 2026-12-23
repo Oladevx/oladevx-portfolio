@@ -16,6 +16,7 @@ const POINTS = [
   { x: 1400, y: 340, district: 'THE DISTRICT', label: 'ScaleWealth & Nissie' },
   { x: 1900, y: 1260, district: 'THE SANCTUARY', label: 'Manna Holy Bible' },
   { x: 2400, y: 800, district: 'THE CLINIC', label: 'HealthBase' },
+  { x: 900, y: 1720, district: 'THE HOUSE', label: 'LUXE LAGOS' },
 ];
 
 function hash(a: number, b: number, c = 0) {
@@ -748,7 +749,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-[11px] font-bold tracking-[.28em] text-[#ff9787]">OLADEVX CITY <span className="hidden text-white/55 sm:inline">/ FREE ROAM</span></p>
-          <p className="mt-1 hidden text-[10px] tracking-widest text-white/60 sm:block">LOS PALMAS DISTRICT · {completed.length}/5 MISSIONS</p>
+          <p className="mt-1 hidden text-[10px] tracking-widest text-white/60 sm:block">LOS PALMAS DISTRICT · {completed.length}/{POINTS.length} MISSIONS</p>
         </div>
         <div className="pointer-events-auto flex shrink-0 items-center gap-1.5">
           <button onClick={toggleSound} aria-label={soundOn ? 'Mute audio' : 'Turn audio on'} aria-pressed={soundOn} title={soundOn ? 'Audio on' : 'Audio off'}
@@ -814,7 +815,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
         <div className="mb-6 flex items-center justify-between border-b border-white/15 pb-4 font-mono text-[10px] tracking-[.2em] text-[#ff9f8c]"><span>NEW GAME</span><span>001 / OLADEVX CITY</span></div>
         <p className="font-mono text-[11px] tracking-[.23em] text-white/55">WELCOME TO THE CITY</p>
         <h2 className="font-display mt-2 text-6xl font-black uppercase leading-[.85] sm:text-8xl">YOUR CITY.<br/><span className="gradient-text">YOUR MOVE.</span></h2>
-        <p className="font-body mt-6 max-w-md text-sm leading-relaxed text-white/70">Take the wheel. Follow the glowing waypoints, enter each district, and discover five real digital products built by Olamide Emmanuel Stephen.</p>
+        <p className="font-body mt-6 max-w-md text-sm leading-relaxed text-white/70">Take the wheel. Follow the glowing waypoints, enter each district, and discover six real digital products built by Olamide Emmanuel Stephen.</p>
         <div className="mt-6 grid grid-cols-2 gap-4 border-y border-white/15 py-4 font-mono text-[10px] leading-relaxed text-white/55"><p>DESKTOP<br/><span className="text-white">WASD / arrows to drive<br/>E to enter a mission</span></p><p>MOBILE<br/><span className="text-white">On-screen controls<br/>Tap ENTER at a waypoint</span></p></div>
         <div className="mt-7 flex flex-wrap gap-3"><button onClick={startWithAudio} className="game-button">START DRIVING ↗</button><button onClick={onClose} className="game-button-outline">EXPLORE INSTEAD</button></div>
       </div>
@@ -822,7 +823,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
 
     {stage === 'briefing' && <div className="absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-[#050b12]/85 p-4 py-10 backdrop-blur-md">
       <div key={active} className="fade-up relative w-full max-w-3xl border border-white/25 bg-[#111c26] shadow-[0_30px_100px_rgba(0,0,0,.7)]">
-        <div className="relative h-40 overflow-hidden sm:h-52"><img src="/images/mission-city.jpg" alt="Cinematic city district" className="h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#111c26] to-transparent"/><p className="absolute bottom-4 left-5 font-mono text-[10px] tracking-[.3em] text-[#ffab94] sm:left-8">MISSION 0{active+1} / {POINTS[active].district}</p></div>
+        <div className="relative h-40 overflow-hidden sm:h-52"><img src={product.shots?.[0]?.src ?? '/images/mission-city.jpg'} alt={product.shots?.[0] ? `${product.name} — ${product.shots[0].label}` : 'Cinematic city district'} className={`h-full w-full object-cover ${product.shots?.length ? 'object-top' : ''}`}/><div className="absolute inset-0 bg-gradient-to-t from-[#111c26] to-transparent"/><p className="absolute bottom-4 left-5 font-mono text-[10px] tracking-[.3em] text-[#ffab94] sm:left-8">MISSION {String(active+1).padStart(2,'0')} / {POINTS[active].district}</p></div>
         <div className="px-5 pb-6 sm:px-8 sm:pb-8">
           <div className="flex items-start justify-between gap-4"><h2 className="font-display text-4xl font-black uppercase leading-none sm:text-6xl">{product.name}</h2><span className="shrink-0 border border-[#f6a083]/50 px-2 py-1 font-mono text-[9px] text-[#f6a083]">{product.status.label.toUpperCase()}</span></div>
           <p className="font-body mt-3 text-sm leading-relaxed text-white/75">{product.tagline}</p>
@@ -832,7 +833,7 @@ export default function Game({ onClose }: { onClose: () => void }) {
       </div>
     </div>}
 
-    {stage === 'complete' && <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#06100e]/85 p-5 backdrop-blur-lg"><div className="fade-up max-w-xl text-center"><p className="font-mono text-xs tracking-[.3em] text-[#74e7ba]">ALL DISTRICTS EXPLORED</p><h2 className="font-display mt-5 text-7xl font-black uppercase leading-[.83] sm:text-9xl">MISSION<br/><span className="gradient-text">COMPLETE.</span></h2><p className="font-body mx-auto mt-6 max-w-sm text-sm leading-relaxed text-white/70">Five products. Five real problems solved. The city is just the beginning. Ready to build the next one?</p><div className="mt-8 flex justify-center gap-3"><button onClick={onClose} className="game-button">EXPLORE PORTFOLIO</button><button onClick={() => { car.current={ x:400,y:525,angle:-Math.PI/2,speed:0 }; completedRef.current=[]; setCompleted([]); selectMission(0); }} className="game-button-outline">PLAY AGAIN</button></div></div></div>}
+    {stage === 'complete' && <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#06100e]/85 p-5 backdrop-blur-lg"><div className="fade-up max-w-xl text-center"><p className="font-mono text-xs tracking-[.3em] text-[#74e7ba]">ALL DISTRICTS EXPLORED</p><h2 className="font-display mt-5 text-7xl font-black uppercase leading-[.83] sm:text-9xl">MISSION<br/><span className="gradient-text">COMPLETE.</span></h2><p className="font-body mx-auto mt-6 max-w-sm text-sm leading-relaxed text-white/70">Six products. Six real problems solved. The city is just the beginning. Ready to build the next one?</p><div className="mt-8 flex justify-center gap-3"><button onClick={onClose} className="game-button">EXPLORE PORTFOLIO</button><button onClick={() => { car.current={ x:400,y:525,angle:-Math.PI/2,speed:0 }; completedRef.current=[]; setCompleted([]); selectMission(0); }} className="game-button-outline">PLAY AGAIN</button></div></div></div>}
 
     {stage === 'drive' && <div className="absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 gap-1.5 lg:flex">{POINTS.map((p,i)=><button key={p.label} onClick={()=>selectMission(i)} title={`Set waypoint: ${p.label}`} className={`flex h-7 w-7 items-center justify-center border font-mono text-[10px] backdrop-blur-md ${i===active?'border-[#ffb49d] bg-[#fa8e79] text-black':completed.includes(i)?'border-[#80ddb3] bg-[#123b36] text-[#80ddb3]':'border-white/40 bg-black/45 text-white'}`}>{completed.includes(i)?'✓':i+1}</button>)}</div>}
   </div>;

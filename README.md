@@ -2,7 +2,7 @@
 
 A cinematic, game-inspired portfolio for **Olamide Emmanuel Stephen (Oladevx)**.
 Full-screen landing site + a playable top-down driving mini-game where visitors
-complete five missions, each one a real product from the portfolio.
+complete six missions, each one a real product from the portfolio.
 
 Original artwork and branding only — no third-party game assets or logos.
 
@@ -14,7 +14,7 @@ Original artwork and branding only — no third-party game assets or logos.
 .
 ├── index.html                 # page shell + Google Fonts (Barlow Condensed, DM Sans, Space Mono)
 ├── public/
-│   └── images/                # 4 cinematic images (copied to dist/images at build)
+│   └── images/                # cinematic backdrops, portrait, and luxe/ storefront shots (copied to dist/images at build)
 ├── src/
 │   ├── main.tsx               # React entry (StrictMode)
 │   ├── index.css              # Tailwind v4 import + design tokens, HUD/panel/button styles

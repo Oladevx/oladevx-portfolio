@@ -743,7 +743,8 @@ const STATUS_TEXT = [
   "ScaleWealth & Nissie ... PRODUCTION",
   "Manna Holy Bible ....... RELEASE READY",
   "HealthBase ............. RELEASE READY",
-  "9 platforms tracked · ownership 100% · uptime nominal",
+  "LUXE LAGOS ............. LIVE",
+  "10 platforms tracked · ownership 100% · uptime nominal",
 ];
 
 function TerminalApp() {
